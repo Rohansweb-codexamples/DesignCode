@@ -142,6 +142,35 @@ body:not(.mode-active) .content{padding:0;overflow:hidden}
  #home .tile-art{height:105px}
  #home:before{width:min(58vh,55vw)}
 }
+
+/* Scratch-like drag and drop Sprout blocks */
+#design .sprout-palette{gap:10px;padding:3px 3px 12px}
+#design .sprout-block{position:relative;min-height:48px;padding:10px 12px 10px 13px;border:0;border-radius:9px 13px 13px 9px;text-align:left;font-family:"Google Sans","DM Sans",sans-serif;font-size:11px;font-weight:800;letter-spacing:.25px;cursor:grab;touch-action:none;user-select:none;box-shadow:0 4px 0 #0004,0 8px 16px #0002;transition:filter .14s,transform .14s}
+#design .sprout-block:before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:5px;background:#ffffff30;border-radius:9px 0 0 9px}
+#design .sprout-block:active{cursor:grabbing;filter:brightness(1.13);transform:scale(.98)}
+#design .sprout-block .material-symbols-rounded{font-size:21px;font-variation-settings:'FILL' 1;opacity:.98}
+#design .sprout-block.structure{background:#9853c7}
+#design .sprout-block.style{background:#e58a24}
+#design .sprout-block.content{background:#2786b9}
+#design .sprout-block.action{background:#299b72}
+#design .program-panel{position:relative}
+#design .sprout-program{min-height:140px;padding:8px;border:1px dashed #57473c;border-radius:12px;gap:9px;transition:background .15s,border-color .15s}
+#design .sprout-program.sprout-drop-active{background:#2c2119;border:2px dashed #ff9a3c}
+#design .program-row{min-height:46px;border:0;border-radius:9px 13px 13px 9px;background:#2786b9;border-left:6px solid #66c5f0;padding:8px 7px;gap:7px;box-shadow:0 4px 0 #0004;cursor:grab;touch-action:pan-y}
+#design .program-row:nth-child(4n+1){background:#9853c7;border-left-color:#c69ae7}
+#design .program-row:nth-child(4n+2){background:#e58a24;border-left-color:#ffc16d}
+#design .program-row:nth-child(4n+3){background:#2786b9;border-left-color:#66c5f0}
+#design .program-row:nth-child(4n){background:#299b72;border-left-color:#75d8b2}
+#design .program-row>span:nth-child(3){font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#design .program-grip{font-size:19px;color:#ffffffb5;cursor:grab;touch-action:none}
+#design .program-icon{font-size:19px;font-variation-settings:'FILL' 1}
+#design .program-row button{font-size:10px;padding:5px 7px;background:#0002;color:white;border-radius:6px}
+#design .program-row.is-dragging{opacity:.4}
+#design .program-row.drop-target{outline:2px dashed #fff!important;outline-offset:2px}
+.sprout-drag-ghost{position:fixed;z-index:99999;pointer-events:none;transform:translate(-50%,-50%);padding:12px 16px;border-radius:12px;background:#9853c7;color:white;font:800 12px "Google Sans","DM Sans",sans-serif;box-shadow:0 12px 30px #0008;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.sprout-drag-ghost .material-symbols-rounded{font-size:21px}
+#design .program-empty{border:0;border-radius:9px;background:#24201e;padding:26px 12px}
+@media(max-width:900px){#design .sprout-block{min-height:44px;font-size:10px;padding:8px}#design .program-row{gap:4px;padding:7px 5px}#design .program-row button{padding:4px 5px}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet"></head>
 <body>
 <div class="top"><div class="brand"><span class="logo"></span> CodeSprout</div><div>PLAY · LEARN · CREATE</div></div>
@@ -253,26 +282,28 @@ const sproutDefaults={
  font:{label:'SET FONT STYLE',kind:'font',value:'Arial'},
  footer:{label:'ADD FOOTER',kind:'footer',value:'Made with Sprout'}
 };
-function addSproutBlock(type){
+function addSproutBlock(type,insertAt=sproutBlocks.length){
  const d=sproutDefaults[type];if(!d)return;
  if(type==='start'&&sproutBlocks.some(b=>b.kind==='start')){selectedBlock=sproutBlocks.findIndex(b=>b.kind==='start');renderSproutProgram();return}
- sproutBlocks.push({...d,id:Date.now()+Math.random()});selectedBlock=sproutBlocks.length-1;renderSproutProgram();
+ sproutBlocks.splice(insertAt,0,{...d,id:Date.now()+Math.random()});selectedBlock=insertAt;renderSproutProgram();
 }
 function renderSproutProgram(){
  sproutProgram.innerHTML='';
  document.getElementById('blockCount').textContent=sproutBlocks.length+' BLOCKS';
  if(!sproutBlocks.length){sproutProgram.innerHTML='<div class="program-empty">Your program is empty.<br>Start with WHEN WEBSITE OPENS, then add content blocks.</div>';document.getElementById('blockSettings').innerHTML='';return}
  sproutBlocks.forEach((b,i)=>{
-  const row=document.createElement('div');row.className='program-row';row.style.outline=i===selectedBlock?'2px solid #ff9a3c':'none';
-  const label=document.createElement('span');label.textContent=(i+1)+'. '+b.label+'  ·  '+b.value;
+  const row=document.createElement('div');row.className='program-row';row.dataset.index=i;row.draggable=true;row.style.outline=i===selectedBlock?'2px solid #ff9a3c':'none';
+  const grip=document.createElement('span');grip.className='material-symbols-rounded program-grip';grip.textContent='drag_indicator';grip.title='Drag to reorder';const ico=document.createElement('span');ico.className='material-symbols-rounded program-icon';ico.textContent=blockIcon(b.kind);const label=document.createElement('span');label.textContent=(i+1)+'. '+b.label+'  ·  '+b.value;
   const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{selectedBlock=i;renderSproutProgram()};
   const up=document.createElement('button');up.textContent='↑';up.disabled=i===0;up.onclick=()=>{[sproutBlocks[i-1],sproutBlocks[i]]=[sproutBlocks[i],sproutBlocks[i-1]];selectedBlock=i-1;renderSproutProgram()};
   const down=document.createElement('button');down.textContent='↓';down.disabled=i===sproutBlocks.length-1;down.onclick=()=>{[sproutBlocks[i+1],sproutBlocks[i]]=[sproutBlocks[i],sproutBlocks[i+1]];selectedBlock=i+1;renderSproutProgram()};
   const del=document.createElement('button');del.textContent='×';del.onclick=()=>{sproutBlocks.splice(i,1);selectedBlock=Math.min(selectedBlock,sproutBlocks.length-1);renderSproutProgram()};
-  row.append(label,edit,up,down,del);row.onclick=e=>{if(e.target.tagName!=='BUTTON'){selectedBlock=i;renderSproutProgram()}};sproutProgram.append(row);
+  row.append(grip,ico,label,edit,up,down,del);row.onclick=e=>{if(e.target.tagName!=='BUTTON'){selectedBlock=i;renderSproutProgram()}};sproutProgram.append(row);
  });
  renderBlockSettings();
+ sproutProgram.querySelectorAll('.program-row').forEach(el=>{el.addEventListener('dragstart',ev=>{ev.dataTransfer.setData('text/sprout-index',el.dataset.index);ev.dataTransfer.effectAllowed='move';el.classList.add('is-dragging')});el.addEventListener('dragend',()=>el.classList.remove('is-dragging'));el.addEventListener('dragover',ev=>{ev.preventDefault();el.classList.add('drop-target')});el.addEventListener('dragleave',()=>el.classList.remove('drop-target'));el.addEventListener('drop',ev=>{ev.preventDefault();el.classList.remove('drop-target');const from=Number(ev.dataTransfer.getData('text/sprout-index')),to=Number(el.dataset.index);if(Number.isInteger(from)&&from!==to){const [moved]=sproutBlocks.splice(from,1);sproutBlocks.splice(to,0,moved);selectedBlock=to;renderSproutProgram()}})});
 }
+function blockIcon(kind){return ({start:'play_circle',background:'palette',heading:'title',text:'notes',button:'smart_button',image:'image',section:'view_agenda',font:'font_download',footer:'vertical_align_bottom'})[kind]||'extension'}
 function renderBlockSettings(){
  const host=document.getElementById('blockSettings'),b=sproutBlocks[selectedBlock];host.innerHTML='';
  if(!b)return;
@@ -310,7 +341,40 @@ function runSprout(){
  const font=sproutBlocks.find(b=>b.kind==='font');if(font)sitePreview.style.fontFamily=font.value;
  sitePreview.querySelectorAll('img').forEach(img=>{img.onerror=()=>{img.style.display='none'}});
 }
-document.querySelectorAll('[data-block]').forEach(btn=>btn.onclick=()=>addSproutBlock(btn.dataset.block));
+let activePaletteDrag=null,dragGhost=null,suppressPaletteClick=false;
+document.querySelectorAll('[data-block]').forEach(btn=>{
+ btn.setAttribute('draggable','true');
+ btn.addEventListener('dragstart',ev=>{ev.dataTransfer.setData('text/sprout-block',btn.dataset.block);ev.dataTransfer.effectAllowed='copy'});
+ btn.addEventListener('pointerdown',ev=>{
+  if(ev.button!==0)return;activePaletteDrag={type:btn.dataset.block,x:ev.clientX,y:ev.clientY,moved:false};
+ });
+});
+document.addEventListener('pointermove',ev=>{
+ if(!activePaletteDrag)return;
+ if(Math.hypot(ev.clientX-activePaletteDrag.x,ev.clientY-activePaletteDrag.y)>7){
+  activePaletteDrag.moved=true;suppressPaletteClick=true;
+  if(!dragGhost){dragGhost=document.createElement('div');dragGhost.className='sprout-drag-ghost';dragGhost.innerHTML='<span class="material-symbols-rounded">'+blockIcon(sproutDefaults[activePaletteDrag.type].kind)+'</span>'+sproutDefaults[activePaletteDrag.type].label;document.body.append(dragGhost)}
+  dragGhost.style.left=ev.clientX+'px';dragGhost.style.top=ev.clientY+'px';
+  const target=document.elementFromPoint(ev.clientX,ev.clientY);
+  document.querySelectorAll('.sprout-drop-active').forEach(n=>n.classList.remove('sprout-drop-active'));
+  if(target&&(target.closest('#sproutProgram')||target.closest('.program-panel')))document.getElementById('sproutProgram').classList.add('sprout-drop-active');
+ }
+});
+document.addEventListener('pointerup',ev=>{
+ if(!activePaletteDrag)return;
+ const d=activePaletteDrag;activePaletteDrag=null;
+ if(dragGhost){dragGhost.remove();dragGhost=null}
+ document.getElementById('sproutProgram').classList.remove('sprout-drop-active');
+ if(d.moved){
+  const target=document.elementFromPoint(ev.clientX,ev.clientY);
+  if(target&&(target.closest('#sproutProgram')||target.closest('.program-panel'))){
+   let insert=sproutBlocks.length;const row=target.closest('.program-row');if(row)insert=Number(row.dataset.index);
+   addSproutBlock(d.type,insert);
+  }
+  setTimeout(()=>{suppressPaletteClick=false},80);
+ }
+});
+document.querySelectorAll('[data-block]').forEach(btn=>btn.addEventListener('click',ev=>{if(suppressPaletteClick){ev.preventDefault();ev.stopImmediatePropagation();return}addSproutBlock(btn.dataset.block)}));
 document.getElementById('clearProgram').onclick=()=>{sproutBlocks=[];selectedBlock=-1;renderSproutProgram();sitePreview.innerHTML='<div style="padding:45px 15px;text-align:center;color:#777;font-size:13px">Your website will appear here.</div>'};
 document.getElementById('runSprout').onclick=runSprout;
 document.getElementById('exportSproutHtml').onclick=()=>{const blob=new Blob([buildSproutHTML()],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-sprout-website.html';a.click();URL.revokeObjectURL(url)};
