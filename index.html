@@ -2,456 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#273879"><title>CodeSprout — Coding & Creative Studio</title>
+<meta name="theme-color" content="#ff8a24"><title>CodeSprout — Make. Play. Learn.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#253575;--blue:#4056a7;--purple:#a34da8;--orange:#ff9138;--red:#ff4c48;--ink:#20294a;--muted:#71809f;--pale:#e5f4f8;--panel:#fff;--line:#e4e9f2}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);overflow:hidden;background:#f5f7fc}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb34e;outline-offset:2px}
-.top{height:48px;background:#29252b;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:13px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:white;letter-spacing:.2px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#ffb33d,#ff633d);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 4px 0 #bb493e}.app{height:calc(100dvh - 48px);display:grid;grid-template-columns:76px 1fr;min-height:0}.rail{background:#344a9b;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 8px}.rail button{width:52px;height:52px;border-radius:16px;background:transparent;color:#dce5ff;font-size:21px;display:grid;place-items:center}.rail button.active{background:#ff594f;color:#fff;box-shadow:0 5px 0 #bd393c}.rail .spacer{flex:1}.workspace{min-width:0;min-height:0;display:flex;flex-direction:column}.toolbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px}.toolbar h1{font-size:20px;margin:0;font-weight:850}.toolbar p{margin:3px 0 0;color:var(--muted);font-size:12px}.toolbar-left{display:flex;align-items:center;gap:12px}.pill{background:#fff1df;color:#b95b13;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:800}.primary{background:var(--orange);color:white;border-radius:12px;padding:11px 17px;font-weight:800;box-shadow:0 4px 0 #d76b25}.soft{background:#edf1fb;color:#354987;border-radius:11px;padding:10px 14px;font-weight:750}.content{flex:1;min-height:0;overflow:auto;padding:22px;background:linear-gradient(135deg,#f6f8ff,#fff4e9)}
-.page{display:none;max-width:1400px;margin:auto}.page.active{display:block}.hero{background:linear-gradient(115deg,#303f89 0%,#4058a9 58%,#e77e36 145%);border-radius:24px;color:white;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 12px 30px #293c7a24}.hero h2{font-size:clamp(24px,3vw,38px);margin:0 0 8px}.hero p{margin:0;color:#e1e8ff;max-width:590px;line-height:1.55}.hero-mark{font-size:64px;filter:drop-shadow(0 7px 0 #17285a55)}.section-title{font-size:17px;font-weight:850;margin:24px 0 12px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.tile{background:white;border:1px solid #e7eaf2;border-radius:19px;padding:19px;text-align:left;min-height:150px;box-shadow:0 5px 18px #23376d0b;transition:.18s}.tile:hover{transform:translateY(-3px);box-shadow:0 10px 25px #23376d18}.tile .tile-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#fff0dc;margin-bottom:13px}.tile h3{margin:0 0 6px;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
-.game-layout{display:grid;grid-template-columns:minmax(230px,280px) minmax(0,1fr);gap:16px;min-height:0}.blocks-panel,.board-panel,.lesson-panel,.editor-panel,.design-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 5px 18px #2535750a}.panel-head{font-size:14px;font-weight:850;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}.block{width:100%;padding:13px 14px;border-radius:12px;color:white;text-align:left;font-weight:850;margin:5px 0;box-shadow:0 4px 0 #0002;display:flex;align-items:center;gap:12px}.block b{font-size:20px}.block.n{background:#a34da8}.block.s{background:#8d57b4}.block.e{background:#d96b37}.block.w{background:#596fca}.block.repeat{background:#e0a324}.block.note{background:#eef1f8;color:#68748d;box-shadow:none;font-size:12px;font-weight:600;line-height:1.4;margin-top:13px}.sequence{min-height:130px;background:#f6f7fb;border:2px dashed #d8deeb;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:7px}.seq-empty{color:#8a96ad;font-size:13px;text-align:center;padding:30px 8px}.seq-item{background:#a34da8;color:#fff;padding:9px 12px;border-radius:9px;font-weight:800;display:flex;justify-content:space-between;align-items:center}.seq-item button{background:#ffffff30;color:#fff;border-radius:6px;padding:2px 7px}.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.actions button{flex:1}.board-panel{min-width:0;display:flex;flex-direction:column}.board-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.stats{display:flex;gap:8px}.stat{background:#f1f4fb;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:800;color:#65718e}.board{display:grid;grid-template-columns:repeat(9,minmax(27px,1fr));gap:5px;max-width:700px;width:100%;margin:auto;aspect-ratio:9/7}.cell{border-radius:10px;background:#e1f2f7;position:relative;display:grid;place-items:center;font-size:clamp(15px,2vw,26px);min-width:0}.cell.wall{background:#168d61;color:white;box-shadow:inset 0 -4px 0 #086e4a}.cell.goal{background:#ffedbd}.cell.player{background:#dce5ff}.cell.player:after{content:'➤';color:#ff4c48;font-size:25px;transform:rotate(var(--rotation,0deg))}.cell.goal:after{content:'★';color:#ee9d00}.board-foot{color:#7d89a1;font-size:12px;text-align:center;margin-top:12px}
-.lesson-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px}.lesson-list{display:flex;flex-direction:column;gap:7px}.lesson-list button{text-align:left;padding:12px;border-radius:10px;background:#f3f5fb;color:#485779;font-weight:750}.lesson-list button.active{background:#394b9a;color:white}.lesson-body h2{margin:0 0 8px}.lesson-body p{color:#64718c;line-height:1.6}.code{background:#1e2540;color:#e8edff;border-radius:13px;padding:16px;white-space:pre-wrap;font:13px/1.7 ui-monospace,monospace;overflow:auto}.code .kw{color:#ffbd68}.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quiz{margin-top:16px;padding:15px;background:#f5f7fc;border-radius:13px}.quiz button{display:block;width:100%;text-align:left;margin-top:7px;padding:10px;border-radius:9px;background:#fff;color:#35436a;border:1px solid #e0e6f1}.quiz button.correct{background:#dff6e8;border-color:#72c995}.quiz button.wrong{background:#ffebeb;border-color:#f59a9a}
-.design-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}.design-tools label{display:block;font-size:12px;font-weight:800;color:#66728b;margin:12px 0 5px}.design-tools input,.design-tools select,.design-tools textarea{width:100%;padding:9px;border:1px solid #dfe5ef;border-radius:9px;background:#fff;color:#28365e}.tool-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool-buttons button{padding:10px;border-radius:9px;background:#edf1fb;color:#394c91;font-weight:750}.canvas-wrap{min-height:440px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#f4f6fa,#f4f6fa 10px,#edf0f6 10px,#edf0f6 20px);border-radius:16px;padding:18px;overflow:auto}.design-canvas{width:min(100%,760px);aspect-ratio:16/9;background:#fff;border-radius:8px;box-shadow:0 10px 30px #1d2c5422;position:relative;overflow:hidden;touch-action:none}.shape{position:absolute;cursor:move;display:grid;place-items:center;user-select:none;min-width:35px;min-height:35px}.shape.selected{outline:2px dashed #344dba;outline-offset:4px}.shape.circle{border-radius:50%}.shape.textshape{font-weight:900;white-space:nowrap;padding:4px}.design-hint{font-size:12px;color:#7b88a0;margin-top:10px}
-@media(max-width:800px){.app{grid-template-columns:58px 1fr}.rail{padding:12px 4px}.rail button{width:46px;height:46px}.toolbar{padding:0 13px}.content{padding:13px}.tiles{grid-template-columns:1fr}.game-layout,.lesson-layout,.design-layout{grid-template-columns:1fr}.blocks-panel{order:2}.board-panel{order:1}.board{max-width:550px}.hero-mark{display:none}.design-layout{display:flex;flex-direction:column}.design-tools{order:2}.canvas-wrap{min-height:300px}.lesson-list{display:grid;grid-template-columns:repeat(2,1fr)}}
-@media(max-width:450px){.toolbar h1{font-size:17px}.pill{display:none}.board{gap:3px}.cell{border-radius:6px}.stats{gap:4px}.stat{padding:6px}.hero{padding:20px}.top{height:42px}.app{height:calc(100dvh - 42px)}}
-
-:root{--ink:#f7f3ef;--muted:#aaa19b;--line:#38302b}
-html,body{background:#11100f;color:#f7f3ef;font-family:"Google Sans","DM Sans",Arial,sans-serif}
-.top{height:58px;background:#171514;border-bottom:1px solid #302925;padding:0 26px}.brand{font-size:16px}.logo{width:36px;height:36px;border-radius:50%;background:#ff8a24;box-shadow:0 0 26px #ff821c65;color:transparent;font-size:0}
-.app{height:calc(100dvh - 58px);grid-template-columns:76px 1fr;background:#11100f}.rail{background:#171514;border-right:1px solid #302a27}.rail button{color:#aaa19b;font-size:0}.rail button .material-symbols-rounded{font-size:23px}.rail button.active{background:#ff8a24;color:#20130b;box-shadow:0 5px 0 #a64d12}
-.workspace,.content{background:#11100f}.toolbar{height:64px;background:#171514;border-color:#302a27;color:#f8f4f0}.toolbar p{color:#aaa19b}.pill{background:#302219;color:#ffb66e}
-#home{max-width:none;min-height:100%;padding:clamp(22px,4vw,52px);position:relative;isolation:isolate}
-#home:before{content:"";position:absolute;z-index:-1;width:min(58vw,700px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#ffad54 0,#ff8a24 43%,#df5b12 70%,#8c330d 100%);top:50%;left:50%;transform:translate(-50%,-48%);box-shadow:0 0 100px #ff7b1c22}
-#home:after{content:"";position:absolute;z-index:-1;width:min(66vw,790px);aspect-ratio:1;border:1px solid #ffb15b30;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-48%);box-shadow:0 0 0 38px #ff9b3c08,0 0 0 78px #ff9b3c05}
-#home .hero{background:transparent;border:0;box-shadow:none;padding:8px 0 28px;display:block;text-align:center;max-width:850px;margin:auto}
-#home .hero h2{font-size:clamp(32px,5vw,58px);line-height:1.05;letter-spacing:-2.5px;color:#fff;margin:0 0 13px}
-#home .hero p{color:#f0dfd0;margin:auto;max-width:570px;font-size:15px;line-height:1.65}
-#home .hero-mark{display:none}
-#home .section-title{color:#fff;text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:2px;margin:12px 0 18px}
-#home .tiles{max-width:1120px;margin:auto;gap:18px}
-#home .tile{background:#201c1a;border:1px solid #45352b;border-radius:22px;color:#f7f3ef;padding:0 0 20px;min-height:0;overflow:hidden;box-shadow:0 18px 45px #08070666;transition:.22s}
-#home .tile:hover{transform:translateY(-7px);border-color:#ff963d;box-shadow:0 24px 55px #0008}
-#home .tile-art{height:clamp(135px,18vw,210px);overflow:hidden;background:#29211c}
-#home .tile-art img{width:100%;height:100%;object-fit:cover;display:block}
-#home .tile-copy{padding:18px 20px 0}
-#home .tile h3{font-size:18px;margin:0 0 8px;color:#fff}
-#home .tile p{color:#bcb2ab;font-size:13px;line-height:1.55}
-#home .tile .tile-icon{display:none}
-#home .tiles+.section-title{margin-top:30px}
-#home .tiles:last-child{max-width:900px}
-#home .tiles:last-child .tile{padding:18px;min-height:120px}
-#home .tiles:last-child .tile .tile-icon{display:grid;width:38px;height:38px;background:#38271b;color:#ffad61;border-radius:12px;font-size:19px;margin:0 0 12px}
-#home .tiles:last-child .tile h3{font-size:15px}
-@media(max-width:800px){.app{grid-template-columns:58px 1fr}.top{height:52px}.app{height:calc(100dvh - 52px)}#home{padding:22px 15px}#home:before{width:94vw;top:43%}#home:after{width:108vw;top:43%}#home .hero{padding:8px 0 23px}#home .tiles{grid-template-columns:1fr;max-width:540px}#home .tile{display:grid;grid-template-columns:125px 1fr;align-items:center;padding:0;min-height:118px}#home .tile-art{height:100%;min-height:118px}#home .tile-copy{padding:12px 15px}#home .tiles:last-child .tile{display:block}}
-@media(max-width:450px){.top{height:48px}.app{height:calc(100dvh - 48px)}.top>div:last-child{display:none}#home .hero h2{font-size:34px;letter-spacing:-1.5px}#home .hero p{font-size:13px}#home .tile{grid-template-columns:105px 1fr}#home .tile-art{min-height:110px}}
-
-/* Tablet-first app shell and Sprout website builder */
-html,body{background:#11100f;color:#f7f3ef;font-family:"Google Sans","DM Sans",Arial,sans-serif}
-.top{height:48px;background:#171514;border-bottom:1px solid #302925}
-.app{height:calc(100dvh - 48px);display:grid;grid-template-columns:1fr;min-height:0}
-.rail{display:none}
-body.mode-active .app{grid-template-columns:68px minmax(0,1fr)}
-body.mode-active .rail{display:flex;background:#191615;border-right:1px solid #342b25}
-.rail button{color:#c4b8ae}
-.rail button.active{background:#ff8a24;color:#241508;box-shadow:0 4px 0 #a64d12}
-.workspace{min-width:0;min-height:0;background:#11100f}
-.toolbar{height:56px;flex:none;background:#191615;border-color:#342b25;color:#fff;padding:0 18px}
-.toolbar h1{font-size:18px}.toolbar p{color:#b8aaa0}
-.content{padding:12px;background:#11100f;overflow:hidden}
-body:not(.mode-active) .toolbar{display:none}
-body:not(.mode-active) .content{padding:0;overflow:hidden}
-#home{height:100%;max-width:none;min-height:0;padding:clamp(14px,2.1vh,24px) clamp(16px,3vw,42px);display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;overflow:hidden}
-#home:before{content:"";position:absolute;z-index:-1;width:min(65vh,58vw);aspect-ratio:1;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 35%,#ffb35d 0,#ff8b25 48%,#d95712 78%,#762809 100%);box-shadow:0 0 100px #ff791c26}
-#home:after{content:"";position:absolute;z-index:-1;width:min(74vh,68vw);aspect-ratio:1;border:1px solid #ffb15b35;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%);box-shadow:0 0 0 28px #ff9b3c08,0 0 0 58px #ff9b3c05}
-#home .hero{background:transparent;border:0;box-shadow:none;display:block;text-align:center;padding:0 0 clamp(15px,2.2vh,24px);margin:0 auto;max-width:760px}
-#home .hero h2{font-size:clamp(29px,4.2vw,52px);letter-spacing:-1.8px;line-height:1.04;margin:0 0 8px;color:white}
-#home .hero p{font-size:clamp(12px,1.3vw,15px);color:#f7dfc9;line-height:1.5}
-#home .hero-mark{display:none}
-#home .section-title{margin:0 0 12px;text-align:center;text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#fff}
-#home .tiles{width:min(1100px,100%);margin:0 auto;gap:clamp(10px,1.5vw,18px);grid-template-columns:repeat(3,minmax(0,1fr))}
-#home .tile{padding:0;background:#201b18;border:1px solid #49372a;border-radius:19px;min-height:0;overflow:hidden;box-shadow:0 15px 38px #0006;color:#fff;transition:transform .18s,border-color .18s;display:flex;flex-direction:column}
-#home .tile:hover{transform:translateY(-4px);border-color:#ff9b46}
-#home .tile-art{height:clamp(100px,17vh,165px);flex:none;overflow:hidden;background:#30231a}
-#home .tile-art img{display:block;width:100%;height:100%;object-fit:cover}
-#home .tile-copy{padding:clamp(11px,1.5vw,18px);text-align:left}
-#home .tile h3{font-size:clamp(14px,1.45vw,18px);margin:0 0 6px;color:#fff;line-height:1.25}
-#home .tile p{font-size:clamp(11px,1.1vw,13px);line-height:1.4;color:#c5b7ad;margin:0}
-#home .tiles+.section-title{display:none}
-#home .tiles:last-child{display:none}
-#design{height:100%;max-width:none;min-height:0}
-#design .design-layout{height:100%;display:grid;grid-template-columns:minmax(190px,230px) minmax(220px,1fr) minmax(280px,1.15fr);gap:10px;min-height:0}
-#design .design-panel{background:#1b1918;border:1px solid #39302b;color:#f6eee8;border-radius:13px;padding:12px;min-width:0;min-height:0;overflow:auto}
-#design .panel-head{color:#fff;font-size:12px;letter-spacing:.6px}
-#design .design-tools label{color:#c4b4a8}
-#design .design-tools input,#design .design-tools select{background:#292421;color:#fff;border:1px solid #514239}
-#design .tool-buttons button{background:#30251e;color:#ffc18b;border:1px solid #57402e}
-#design .primary{background:#ff8a24;color:#241508;box-shadow:0 3px 0 #a64d12}
-#design .soft{background:#332a25;color:#f3dfcf}
-#design .design-hint{color:#b8aaa0}
-#design .sprout-palette{display:flex;flex-direction:column;gap:7px}
-#design .sprout-block{width:100%;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;color:#fff;text-align:left;font-size:12px;font-weight:750;box-shadow:0 3px 0 #0004}
-#design .sprout-block .material-symbols-rounded{font-size:18px}
-#design .sprout-block.structure{background:#a34da8}
-#design .sprout-block.style{background:#d8752d}
-#design .sprout-block.content{background:#357b9f}
-#design .sprout-block.action{background:#4a8b61}
-#design .sprout-program{display:flex;flex-direction:column;gap:7px;min-height:100px}
-#design .program-empty{border:1px dashed #63564c;color:#b8aaa0;padding:22px 10px;text-align:center;border-radius:10px;font-size:12px;line-height:1.5}
-#design .program-row{display:flex;align-items:center;gap:7px;padding:9px;border-radius:9px;background:#33251d;border-left:4px solid #ff922f;font-size:11px;color:#fff}
-#design .program-row span{flex:1}
-#design .program-row button{background:#513426;color:#ffd7b5;border-radius:6px;padding:4px 7px}
-#design .preview-panel{display:flex;flex-direction:column;min-height:0}
-#design .preview-frame{flex:1;min-height:0;background:#dedede;border-radius:9px;padding:8px;display:flex;overflow:auto}
-#design .site-preview{width:100%;min-height:100%;background:white;color:#242424;border-radius:5px;overflow:auto;font-family:Arial,sans-serif}
-#design .site-preview .site-nav{padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-bottom:1px solid #eee;font-size:13px;font-weight:700}
-#design .site-preview .site-hero{padding:clamp(22px,4vh,48px) 22px;text-align:center;background:#fff4e8}
-#design .site-preview h1{font-size:clamp(22px,2.5vw,38px);margin:0 0 10px}
-#design .site-preview p{font-size:13px;line-height:1.55}
-#design .site-preview .site-button{display:inline-block;border:0;border-radius:8px;padding:10px 16px;margin-top:8px;background:#ff8a24;color:#241508;font-weight:700}
-#design .site-preview .site-section{padding:20px}
-#design .site-preview .site-image{width:100%;height:100px;object-fit:cover;border-radius:9px}
-#design .site-preview .site-footer{padding:14px;background:#222;color:white;font-size:11px}
-#design .builder-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-#design .builder-controls button{font-size:11px;padding:8px 10px}
-#design .builder-name{font-size:11px;color:#b9aaa0;margin-bottom:8px}
-@media(max-width:900px){
- body.mode-active .app{grid-template-columns:58px minmax(0,1fr)}
- #design .design-layout{grid-template-columns:minmax(155px,190px) minmax(190px,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
- #design .palette-panel{grid-row:1/3}
- #design .program-panel,#design .preview-panel{min-height:0}
- #design .preview-frame{min-height:0}
-}
-@media(max-width:650px){
- #home{padding:12px}
- #home .tiles{grid-template-columns:1fr;max-width:480px;gap:8px}
- #home .tile{display:grid;grid-template-columns:95px 1fr;flex-direction:row;min-height:0}
- #home .tile-art{height:76px}
- #home .hero{padding-bottom:12px}
- #home .hero h2{font-size:30px}
- #home .hero p{font-size:12px}
- #home:before{width:95vw}#home:after{width:110vw}
- #design{overflow:auto}
- #design .design-layout{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto auto}
- #design .palette-panel{grid-row:auto}
- #design .sprout-palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- #design .preview-frame{min-height:330px}
- #design .program-panel{max-height:250px}
-}
-@media(min-width:651px) and (max-height:700px){
- #home .hero{padding-bottom:10px}
- #home .hero h2{font-size:34px}
- #home .tile-art{height:105px}
- #home:before{width:min(58vh,55vw)}
-}
-
-/* Scratch-like drag and drop Sprout blocks */
-#design .sprout-palette{gap:10px;padding:3px 3px 12px}
-#design .sprout-block{position:relative;min-height:48px;padding:10px 12px 10px 13px;border:0;border-radius:9px 13px 13px 9px;text-align:left;font-family:"Google Sans","DM Sans",sans-serif;font-size:11px;font-weight:800;letter-spacing:.25px;cursor:grab;touch-action:none;user-select:none;box-shadow:0 4px 0 #0004,0 8px 16px #0002;transition:filter .14s,transform .14s}
-#design .sprout-block:before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:5px;background:#ffffff30;border-radius:9px 0 0 9px}
-#design .sprout-block:active{cursor:grabbing;filter:brightness(1.13);transform:scale(.98)}
-#design .sprout-block .material-symbols-rounded{font-size:21px;font-variation-settings:'FILL' 1;opacity:.98}
-#design .sprout-block.structure{background:#9853c7}
-#design .sprout-block.style{background:#e58a24}
-#design .sprout-block.content{background:#2786b9}
-#design .sprout-block.action{background:#299b72}
-#design .program-panel{position:relative}
-#design .sprout-program{min-height:140px;padding:8px;border:1px dashed #57473c;border-radius:12px;gap:9px;transition:background .15s,border-color .15s}
-#design .sprout-program.sprout-drop-active{background:#2c2119;border:2px dashed #ff9a3c}
-#design .program-row{min-height:46px;border:0;border-radius:9px 13px 13px 9px;background:#2786b9;border-left:6px solid #66c5f0;padding:8px 7px;gap:7px;box-shadow:0 4px 0 #0004;cursor:grab;touch-action:pan-y}
-#design .program-row:nth-child(4n+1){background:#9853c7;border-left-color:#c69ae7}
-#design .program-row:nth-child(4n+2){background:#e58a24;border-left-color:#ffc16d}
-#design .program-row:nth-child(4n+3){background:#2786b9;border-left-color:#66c5f0}
-#design .program-row:nth-child(4n){background:#299b72;border-left-color:#75d8b2}
-#design .program-row>span:nth-child(3){font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#design .program-grip{font-size:19px;color:#ffffffb5;cursor:grab;touch-action:none}
-#design .program-icon{font-size:19px;font-variation-settings:'FILL' 1}
-#design .program-row button{font-size:10px;padding:5px 7px;background:#0002;color:white;border-radius:6px}
-#design .program-row.is-dragging{opacity:.4}
-#design .program-row.drop-target{outline:2px dashed #fff!important;outline-offset:2px}
-.sprout-drag-ghost{position:fixed;z-index:99999;pointer-events:none;transform:translate(-50%,-50%);padding:12px 16px;border-radius:12px;background:#9853c7;color:white;font:800 12px "Google Sans","DM Sans",sans-serif;box-shadow:0 12px 30px #0008;display:flex;align-items:center;gap:9px;white-space:nowrap}
-.sprout-drag-ghost .material-symbols-rounded{font-size:21px}
-#design .program-empty{border:0;border-radius:9px;background:#24201e;padding:26px 12px}
-@media(max-width:900px){#design .sprout-block{min-height:44px;font-size:10px;padding:8px}#design .program-row{gap:4px;padding:7px 5px}#design .program-row button{padding:4px 5px}}
-
-/* Critical visibility fix: the home page must not cover selected modes. */
-#home{display:none}
-#home.active{display:flex}
-.page:not(.active){display:none!important}
-.page.active{display:block}
-#home.active{display:flex}
-.content{overflow:auto;min-height:0}
-body:not(.mode-active) .content{overflow:hidden}
-body.mode-active .content{overflow:auto}
-#game,#learn,#design{width:100%;max-width:1500px;margin:0 auto}
-#game .game-layout{min-height:0}
-#game .board{min-height:220px}
-#game .blocks-panel,#game .board-panel{min-width:0}
-#game .board-foot{min-height:22px}
-#learn .lesson-layout{min-height:0}
-#design .design-layout{min-height:0}
-#home.active{width:100%}
-
-/* Sprout editor: larger coding workspace, selectable sections, draggable block tiles */
-#design .design-layout{grid-template-columns:minmax(175px,215px) minmax(330px,1.25fr) minmax(280px,1fr);gap:9px}
-#design .design-panel{padding:13px}
-#design .palette-panel{display:flex;flex-direction:column}
-#design .sprout-palette{display:grid;grid-template-columns:1fr;gap:8px;overflow:auto;padding:5px 3px 12px}
-#design .sprout-block{min-height:48px;display:flex;align-items:center;gap:10px;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:800;letter-spacing:.2px;box-shadow:0 4px 0 #0004;cursor:grab;touch-action:none;user-select:none}
-#design .sprout-block:active{cursor:grabbing;filter:brightness(1.15);transform:translateY(2px)}
-#design .sprout-block .material-symbols-rounded{font-size:21px;font-variation-settings:'FILL' 1}
-#design .sprout-program{flex:1;min-height:320px;max-height:none;overflow:auto;padding:13px;background:#151311;border:2px dashed #57473c;border-radius:12px;gap:10px}
-#design .program-panel{display:flex;flex-direction:column;min-height:0}
-#design .program-row{min-height:52px;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;cursor:grab;touch-action:pan-y;user-select:none}
-#design .program-row.selected{outline:3px solid #fff!important;outline-offset:2px;filter:brightness(1.13)}
-#design .program-row .program-grip{font-size:22px;cursor:grab}
-#design .program-row>span:nth-child(3){flex:1;min-width:40px;white-space:normal;overflow-wrap:anywhere}
-#design .program-row button{min-width:28px;min-height:28px;font-size:13px}
-#design .program-row.drop-target{outline:3px dashed white!important;outline-offset:2px}
-#design .program-row.is-dragging{opacity:.3}
-#design .builder-controls{flex-shrink:0}
-#design .preview-panel{min-height:0}
-#design .preview-frame{min-height:260px}
-#design .section-select{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
-#design .section-chip{border:1px solid #57473c;background:#29231f;color:#e9d5c4;border-radius:8px;padding:7px 9px;font-size:10px}
-#design .section-chip.active{background:#ff8a24;color:#251507;border-color:#ffb15b}
-#design .sprout-drop-active{outline:3px dashed #ffad61!important;background:#302318!important}
-.sprout-drag-ghost{position:fixed;z-index:99999;pointer-events:none;transform:translate(-50%,-50%);padding:11px 15px;border-radius:10px;background:#2786b9;color:white;font:800 12px "Google Sans","DM Sans",sans-serif;box-shadow:0 12px 30px #0009;display:flex;align-items:center;gap:9px;white-space:nowrap}
-@media(min-width:901px){#design .design-layout{grid-template-columns:minmax(175px,215px) minmax(370px,1.35fr) minmax(270px,.95fr)}}
-@media(max-width:900px){
- #design .design-layout{grid-template-columns:minmax(145px,175px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(220px,.8fr)}
- #design .palette-panel{grid-column:1;grid-row:1/3}
- #design .program-panel{grid-column:2;grid-row:1}
- #design .preview-panel{grid-column:2;grid-row:2}
- #design .sprout-palette{grid-template-columns:1fr}
- #design .sprout-program{min-height:180px}
- #design .preview-frame{min-height:120px}
-}
-@media(max-width:600px){
- #design .design-layout{height:auto;display:flex;flex-direction:column}
- #design .palette-panel{order:1}
- #design .sprout-palette{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
- #design .program-panel{order:2;min-height:360px}
- #design .sprout-program{min-height:220px}
- #design .preview-panel{order:3;min-height:400px}
- #design .preview-frame{min-height:300px}
-}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet"></head>
+:root{--bg:#10100f;--panel:#1b1917;--panel2:#24201d;--line:#39312b;--text:#fff8f1;--muted:#b5a79b;--orange:#ff922e;--orange2:#ffb45e;--green:#73d6a0;--blue:#72b9ed;--purple:#c39aff;--pink:#ff8fb4}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange2);outline-offset:2px}
+header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#171513;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.5px}.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#ffc36e,#ff7925);display:grid;place-items:center;color:#29170b;font-size:21px;box-shadow:0 5px 18px #ff8b2d38}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#a99b8e;font-weight:700;margin-top:1px}.header-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.online{width:7px;height:7px;border-radius:50%;background:#6ed49a;display:inline-block;margin-right:6px}
+.app{height:calc(100dvh - 62px);display:grid;grid-template-columns:1fr;min-height:0}.app.in-mode{grid-template-columns:76px minmax(0,1fr)}.rail{display:none;background:#171513;border-right:1px solid var(--line);padding:14px 10px;flex-direction:column;gap:9px}.in-mode .rail{display:flex}.rail button{height:52px;border-radius:15px;background:transparent;color:#a99e94;display:grid;place-items:center;font-size:21px;position:relative}.rail button span{font-size:9px;font-weight:800;display:block;margin-top:1px}.rail button.active{background:#3b291c;color:#ffad60;box-shadow:inset 0 0 0 1px #80502b}.rail .spacer{flex:1}.workspace{min-width:0;min-height:0;display:flex;flex-direction:column}.toolbar{height:66px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:#171513}.toolbar-left{display:flex;align-items:center;gap:13px}.back{width:36px;height:36px;border-radius:11px;background:#29231f;color:#f8c08a;font-size:18px}.toolbar h1{font-size:18px;margin:0;font-weight:900}.toolbar p{margin:3px 0 0;font-size:11px;color:var(--muted)}.toolbar-actions{display:flex;gap:8px}.btn{padding:10px 15px;border-radius:11px;background:#302720;color:#f8d4b5;font-weight:800;font-size:12px}.btn.primary{background:var(--orange);color:#281608;box-shadow:0 3px 0 #a64f16}.btn:disabled{opacity:.4;cursor:not-allowed}.content{flex:1;min-height:0;overflow:auto;padding:22px;background:radial-gradient(ellipse at 80% 0%,#3a21131c,transparent 45%),var(--bg)}.page{display:none;max-width:1450px;margin:0 auto;min-height:100%}.page.active{display:block}
+.home-top{padding:clamp(20px,5vh,55px) 0 27px;display:flex;align-items:center;justify-content:space-between;gap:20px}.eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange2);font-weight:900}.home-top h1{font-size:clamp(34px,5vw,64px);letter-spacing:-3px;line-height:.98;margin:12px 0}.home-top p{max-width:580px;color:#c4b6aa;font-size:15px;line-height:1.65;margin:0}.home-orb{width:190px;height:190px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffca7b,#ff8b2a 53%,#c84b13 82%);box-shadow:0 0 90px #ff812c28;display:grid;place-items:center;font-size:76px;transform:rotate(-12deg)}.section-head{display:flex;align-items:end;justify-content:space-between;margin:12px 0 13px}.section-head h2{font-size:17px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:11px}.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mode-card{min-height:208px;text-align:left;padding:0;border-radius:19px;overflow:hidden;background:#1d1a18;border:1px solid #40352d;color:white;transition:.18s;display:flex;flex-direction:column}.mode-card:hover{transform:translateY(-4px);border-color:#ff9b4c;box-shadow:0 16px 35px #0005}.card-art{height:108px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.card-art:before,.card-art:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff25;width:170px;height:170px}.card-art:after{width:120px;height:120px}.card-art .art-icon{font-size:47px;z-index:1;filter:drop-shadow(0 7px 8px #0005)}.art-games{background:linear-gradient(130deg,#553b80,#a04c6e)}.art-learn{background:linear-gradient(130deg,#176a65,#43a77d)}.art-studio{background:linear-gradient(130deg,#9b4e1f,#e99a3c)}.card-copy{padding:14px 17px 16px}.card-copy h3{margin:0 0 5px;font-size:16px}.card-copy p{margin:0;color:#bdb1a7;font-size:12px;line-height:1.5}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#ffb66e;font-size:11px;font-weight:900}
+.game-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:15px;min-height:0}.game-menu,.game-stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}.game-menu h3,.panel h3{font-size:13px;margin:0 0 12px}.game-choice{width:100%;display:flex;gap:11px;align-items:center;text-align:left;padding:11px;border-radius:11px;background:transparent;color:#e9ddd3;margin:4px 0}.game-choice.active{background:#3a291e;box-shadow:inset 0 0 0 1px #81512d}.game-choice .gicon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#30241d;font-size:19px}.game-choice b{font-size:12px;display:block}.game-choice small{color:#aa9d91;font-size:10px}.game-stage{display:flex;flex-direction:column;min-height:500px}.stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.stage-head h2{font-size:19px;margin:0}.stage-head p{color:var(--muted);font-size:11px;margin:4px 0 0}.game-stats{display:flex;gap:7px}.stat{padding:7px 10px;background:#292421;border-radius:9px;color:#ffbd7b;font-size:10px;font-weight:900}.game-area{flex:1;min-height:320px;background:radial-gradient(circle at 50% 35%,#2b2823,#171614 70%);border:1px solid #3a332d;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:15px;overflow:hidden}.maze{display:grid;grid-template-columns:repeat(9,minmax(25px,48px));gap:5px;max-width:100%}.maze-cell{aspect-ratio:1;border-radius:8px;background:#252a28;display:grid;place-items:center;font-size:clamp(13px,2vw,24px)}.maze-cell.wall{background:#27624c;box-shadow:inset 0 -4px #174330}.maze-cell.goal{background:#4b3b1c;color:#ffd26a}.maze-cell.player{background:#49301d;color:#ffb15c}.game-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:13px}.game-message{font-size:12px;color:#c8b8a9;text-align:center;margin:10px 0 0;min-height:18px}.command-row{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}.cmd{padding:10px 15px;border-radius:10px;background:#6b4aa0;color:white;font-weight:900}.cmd:nth-child(2){background:#347e9a}.cmd:nth-child(3){background:#b36b2f}.cmd:nth-child(4){background:#477b56}.catch-area{width:min(600px,100%);height:310px;border-radius:13px;position:relative;overflow:hidden;background:linear-gradient(#182c3a,#192b31 70%,#31513a);border:1px solid #3c6570;touch-action:manipulation}.catch-target{position:absolute;font-size:38px;cursor:pointer;user-select:none;filter:drop-shadow(0 5px 5px #0006)}.logic-card{max-width:550px;width:100%;text-align:center}.logic-card .pattern{font-size:clamp(30px,5vw,54px);letter-spacing:8px;margin:25px 0;color:#ffb65f}.answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.answer-grid button{padding:15px;border-radius:11px;background:#302820;color:white;font-weight:900;font-size:18px}.answer-grid button:hover{background:#65401f}
+.learn-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:15px}.lesson-nav{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.lesson-nav h3{font-size:12px;margin:4px 7px 12px;color:#c4b5a9}.lesson-item{width:100%;text-align:left;background:transparent;color:#e9ded5;border-radius:10px;padding:11px;margin:3px 0;font-size:12px;font-weight:800}.lesson-item.active{background:#24453b;color:#8ce1b0}.lesson-item small{display:block;color:#9daca2;font-size:10px;margin-top:3px}.lesson-content{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);min-width:0}.lesson-tag{color:#7ed7a2;font-size:10px;font-weight:900;letter-spacing:2px}.lesson-content h2{font-size:clamp(23px,3vw,34px);margin:10px 0}.lesson-content>p{color:#c1b4a8;line-height:1.7;font-size:14px;max-width:750px}.lesson-code{background:#111719;border:1px solid #34423c;border-radius:12px;padding:18px;color:#a6e9bd;font:13px/1.8 "Space Mono",monospace;white-space:pre-wrap;overflow:auto;margin:18px 0}.task-box{background:#22221e;border:1px solid #454034;border-radius:13px;padding:16px;margin-top:16px}.task-box h3{font-size:14px;margin:0 0 10px}.task-box p{font-size:12px;color:#c2b5a8}.task-options{display:flex;gap:8px;flex-wrap:wrap}.task-options button{padding:10px 14px;border-radius:9px;background:#34302a;color:#fff;font-size:12px;font-weight:800}.task-options button.correct{background:#245c40}.task-options button.wrong{background:#6a3030}.feedback{font-size:12px;min-height:18px;margin-top:10px;color:#9ce0b6}
+.studio-layout{display:grid;grid-template-columns:210px minmax(220px,.9fr) minmax(280px,1.2fr);gap:12px;min-height:0;height:100%}.studio-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0;min-height:0;overflow:auto}.studio-panel h3{font-size:12px;margin:2px 0 11px;color:#f9d1ad}.palette{display:grid;gap:8px}.palette button{padding:11px 12px;text-align:left;border-radius:9px;color:#fff;font-size:11px;font-weight:900;box-shadow:0 3px #0004;display:flex;align-items:center;gap:8px}.palette button span{font-size:17px}.p-start{background:#7652a3}.p-style{background:#b7652e}.p-content{background:#287c86}.p-structure{background:#478357}.block-list{display:flex;flex-direction:column;gap:7px;min-height:130px}.code-block{border-radius:9px;padding:10px;background:#2c2925;border-left:4px solid var(--orange);font-size:11px;display:flex;align-items:center;gap:6px}.code-block.selected{outline:2px solid #ffac5b}.code-block .block-label{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:800}.code-block button{padding:5px 7px;border-radius:6px;background:#4a3a2c;color:#ffd2a7;font-size:10px}.block-settings{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.block-settings label{display:block;font-size:10px;color:#b9aa9e;margin:8px 0 5px}.block-settings input,.block-settings textarea{width:100%;background:#111;color:white;border:1px solid #514239;border-radius:8px;padding:9px;font-size:12px}.preview-wrap{height:calc(100% - 30px);min-height:340px;background:#d4d4d4;border-radius:10px;padding:8px;overflow:auto}.preview{min-height:100%;background:white;color:#252525;border-radius:5px;overflow:auto;font-family:Arial,sans-serif}.preview .nav{padding:13px 17px;border-bottom:1px solid #eee;font-weight:bold}.preview .hero{background:#fff0df;text-align:center;padding:48px 15px;color:#252525;display:block;border-radius:0;box-shadow:none}.preview .hero h1{font-size:clamp(22px,3vw,38px);margin:0 0 8px}.preview .section{padding:20px;line-height:1.6}.preview .cta{display:inline-block;background:#ff922e;color:#241508;padding:11px 17px;border-radius:8px;font-weight:bold}.preview .footer{padding:17px;background:#25211e;color:white;text-align:center}.studio-note{font-size:10px;color:#a99c90;line-height:1.5;margin-top:10px}
+@media(max-width:950px){.studio-layout{grid-template-columns:170px minmax(180px,1fr);grid-template-rows:minmax(220px,1fr) minmax(250px,1fr)}.studio-layout .preview-panel{grid-column:1/3}.preview-wrap{height:260px;min-height:260px}.game-grid{grid-template-columns:205px minmax(0,1fr)}}
+@media(max-width:680px){header{height:54px;padding:0 14px}.app{height:calc(100dvh - 54px)}.app.in-mode{grid-template-columns:55px minmax(0,1fr)}.rail{padding:10px 5px}.rail button{height:47px}.toolbar{height:58px;padding:0 12px}.toolbar h1{font-size:15px}.toolbar p{font-size:10px}.toolbar-actions .btn:not(.primary){display:none}.content{padding:12px}.home-top{padding:20px 0}.home-orb{width:85px;height:85px;font-size:38px}.home-top h1{font-size:37px;letter-spacing:-2px}.home-top p{font-size:12px}.mode-grid{grid-template-columns:1fr;gap:9px}.mode-card{min-height:0;display:grid;grid-template-columns:105px 1fr}.card-art{height:100%;min-height:115px}.card-copy{padding:12px}.game-grid,.learn-layout{grid-template-columns:1fr}.game-menu{display:flex;gap:6px;overflow:auto;padding:8px}.game-menu h3{display:none}.game-choice{min-width:135px;margin:0;padding:7px}.game-choice .gicon{width:30px;height:30px}.game-stage{min-height:430px;padding:10px}.game-area{min-height:270px;padding:8px}.maze{gap:3px;grid-template-columns:repeat(9,minmax(20px,1fr));width:100%}.maze-cell{border-radius:5px}.lesson-nav{display:flex;overflow:auto;gap:5px;padding:8px}.lesson-nav h3{display:none}.lesson-item{min-width:125px;margin:0}.lesson-content{padding:17px}.studio-layout{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto auto}.studio-layout .preview-panel{grid-column:auto}.studio-panel{max-height:none}.palette{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-wrap{height:300px}.header-right{font-size:0}.header-right .online{font-size:0}}
+</style>
+</head>
 <body>
-<div class="top"><div class="brand"><span class="logo"></span> CodeSprout</div><div>PLAY · LEARN · CREATE</div></div>
-<div class="app">
-<nav class="rail" aria-label="Main navigation">
-<button data-page="home" title="Back to home"><span class="material-symbols-rounded">arrow_back</span></button>
-<button class="active" data-page="home" title="Home"><span class="material-symbols-rounded">home</span></button><button data-page="game" title="Try the Games"><span class="material-symbols-rounded">sports_esports</span></button><button data-page="learn" title="Learn Sprout"><span class="material-symbols-rounded">code</span></button><button data-page="design" title="Block Design Studio"><span class="material-symbols-rounded">web</span></button><div class="spacer"></div><button id="helpBtn" title="Help"><span class="material-symbols-rounded">help</span></button>
-</nav>
-<main class="workspace">
-<header class="toolbar"><div class="toolbar-left"><div><h1 id="pageTitle">Welcome to CodeSprout</h1><p id="pageSubtitle">Make things. Learn code. Solve challenges.</p></div></div><span class="pill">CREATIVE CODING STUDIO</span></header>
+<header><div class="brand"><div class="brand-mark">✳</div><div>CodeSprout<small>MAKE · PLAY · LEARN</small></div></div><div class="header-right"><span><i class="online"></i>Ready to create</span><span>v2.0</span></div></header>
+<div class="app" id="app"><nav class="rail">
+<button class="active" data-page="home" title="Home">⌂<span>HOME</span></button><button data-page="games" title="Games">▣<span>PLAY</span></button><button data-page="learn" title="Learn">▤<span>LEARN</span></button><button data-page="studio" title="Studio">▦<span>MAKE</span></button><div class="spacer"></div><button data-page="home" title="Back home">↩<span>EXIT</span></button>
+</nav><main class="workspace"><div class="toolbar" id="toolbar"><div class="toolbar-left"><button class="back" id="homeBtn" title="Home">←</button><div><h1 id="pageTitle">Welcome to CodeSprout</h1><p id="pageSubtitle">A creative place to learn how code works.</p></div></div><div class="toolbar-actions" id="toolbarActions"></div></div>
 <div class="content">
 <section class="page active" id="home">
-<div class="hero"><h2>Grow your ideas with code.</h2><p>Play, learn and create with Sprout — a friendly block language that turns your ideas into things you can build.</p></div>
-<div class="section-title">Choose where to begin</div>
-<div class="tiles">
-<button class="tile" data-open="game"><div class="tile-art"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85" alt="Game world"></div><div class="tile-copy"><h3>Try the Games</h3><p>Put your coding skills to the test. Guide your explorer through puzzles using directions and logic.</p></div></button>
-<button class="tile" data-open="learn"><div class="tile-art"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=85" alt="Retro computer"></div><div class="tile-copy"><h3>Learn the Sprout Block Language</h3><p>Discover how blocks work, build instructions and learn the ideas behind coding step by step.</p></div></button>
-<button class="tile" data-open="design"><div class="tile-art"><img src="https://images.unsplash.com/photo-1558655146-9f40138ed85a?auto=format&fit=crop&w=900&q=85" alt="Creative design workspace"></div><div class="tile-copy"><h3>Block Design Studio</h3><p>Create your own page or website by connecting Sprout blocks. Design it, arrange it and bring it to life.</p></div></button>
-</div>
-<div class="section-title">A place to experiment, discover and make</div><div class="tiles">
-<div class="tile"><div class="tile-icon"><span class="material-symbols-rounded">lightbulb</span></div><h3>Think creatively</h3><p>Try ideas, change things and find your own solutions.</p></div>
-<div class="tile"><div class="tile-icon"><span class="material-symbols-rounded">account_tree</span></div><h3>Build step by step</h3><p>Turn big ideas into small, clear instructions.</p></div>
-<div class="tile"><div class="tile-icon"><span class="material-symbols-rounded">rocket_launch</span></div><h3>Make something yours</h3><p>Experiment with code and create something to share.</p></div>
+<div class="home-top"><div><div class="eyebrow">YOUR CREATIVE CODING PLAYGROUND</div><h1>Think it.<br><span style="color:#ff9b43">Code it.</span> Make it.</h1><p>Learn to think like a programmer by solving challenges, discovering how code works and building your own creations.</p></div><div class="home-orb">✳</div></div>
+<div class="section-head"><div><h2>Choose your adventure</h2><p>Pick a space and jump straight in.</p></div></div>
+<div class="mode-grid">
+<button class="mode-card" data-open="games"><div class="card-art art-games"><span class="art-icon">🕹️</span></div><div class="card-copy"><h3>Play the coding games</h3><p>Guide a robot, catch bugs and crack code puzzles. Every game teaches a new idea.</p><div class="card-foot">3 GAMES <span>START PLAYING →</span></div></div></button>
+<button class="mode-card" data-open="learn"><div class="card-art art-learn"><span class="art-icon">📗</span></div><div class="card-copy"><h3>Learn to code</h3><p>Short interactive lessons in HTML, CSS, JavaScript and Sprout blocks.</p><div class="card-foot">6 LESSONS <span>START LEARNING →</span></div></div></button>
+<button class="mode-card" data-open="studio"><div class="card-art art-studio"><span class="art-icon">🧩</span></div><div class="card-copy"><h3>Block Design Studio</h3><p>Snap colourful code blocks together and create a webpage of your own.</p><div class="card-foot">CREATE A WEBSITE <span>OPEN STUDIO →</span></div></div></button>
 </div></section>
-<section class="page" id="game">
-<div class="game-layout">
-<div class="blocks-panel"><div class="panel-head">CODE BLOCKS <span class="pill">DRAG NOT NEEDED</span></div>
-<button class="block n" data-dir="NORTH"><b>↑</b> NORTH</button><button class="block s" data-dir="SOUTH"><b>↓</b> SOUTH</button><button class="block w" data-dir="WEST"><b>←</b> WEST</button><button class="block e" data-dir="EAST"><b>→</b> EAST</button>
-<div class="panel-head" style="margin-top:20px">YOUR PROGRAM <span id="stepCount">0 STEPS</span></div><div class="sequence" id="sequence"><div class="seq-empty">Add direction blocks to build your program.</div></div>
-<div class="actions"><button class="primary" id="runGame">▶ Run</button><button class="soft" id="resetGame">Reset</button></div><div class="note block">Tip: Think ahead! Each block moves one square. You need to reach the golden star.</div>
-</div>
-<div class="board-panel"><div class="board-top"><div class="panel-head" style="margin:0">DIRECTION CHALLENGE</div><div class="stats"><span class="stat" id="levelStat">LEVEL 1</span><span class="stat" id="movesStat">MOVES 0</span></div></div><div class="board" id="board" aria-label="Game board"></div><div class="board-foot" id="gameMessage" aria-live="polite">Build your instructions, then press Run.</div></div>
-</div>
-</section>
-<section class="page" id="learn">
-<div class="lesson-layout"><aside class="lesson-panel"><div class="panel-head">LEARNING PATH</div><div class="lesson-list" id="lessonList"></div></aside>
-<div class="editor-panel lesson-body"><div class="panel-head"><span id="lessonTag">HTML BASICS</span><span class="pill">BEGINNER</span></div><h2 id="lessonTitle">Your first webpage</h2><p id="lessonDesc"></p><div class="code" id="lessonCode"></div><div class="lesson-actions"><button class="primary" id="copyCode">Copy example</button><button class="soft" id="nextLesson">Next lesson →</button></div><div class="quiz" id="quiz"><b id="quizQuestion"></b><div id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p></div></div></div>
-</section>
-<section class="page" id="design">
-<div class="design-layout">
-<aside class="design-panel palette-panel">
-<div class="panel-head">SPROUT BLOCKS</div>
-<div class="builder-name">Click a block to add it to your website program.</div>
-<div class="sprout-palette">
-<button class="sprout-block structure" data-block="start"><span class="material-symbols-rounded">play_circle</span> WHEN WEBSITE OPENS</button>
-<button class="sprout-block style" data-block="background"><span class="material-symbols-rounded">palette</span> SET PAGE BACKGROUND</button>
-<button class="sprout-block content" data-block="heading"><span class="material-symbols-rounded">title</span> ADD HEADING</button>
-<button class="sprout-block content" data-block="text"><span class="material-symbols-rounded">notes</span> ADD TEXT</button>
-<button class="sprout-block content" data-block="button"><span class="material-symbols-rounded">smart_button</span> ADD BUTTON</button>
-<button class="sprout-block content" data-block="image"><span class="material-symbols-rounded">image</span> ADD IMAGE</button>
-<button class="sprout-block structure" data-block="section"><span class="material-symbols-rounded">view_agenda</span> ADD SECTION</button>
-<button class="sprout-block style" data-block="font"><span class="material-symbols-rounded">font_download</span> SET FONT STYLE</button>
-<button class="sprout-block action" data-block="footer"><span class="material-symbols-rounded">vertical_align_bottom</span> ADD FOOTER</button>
-</div>
-</aside>
-<section class="design-panel program-panel">
-<div class="panel-head">MY SPROUT PROGRAM <span class="pill" id="blockCount">0 BLOCKS</span></div>
-<div class="builder-name">Select a section or block, then drag blocks to rearrange your page.</div><div class="section-select" id="sectionSelect"><button class="section-chip active" data-section-filter="all">All blocks</button><button class="section-chip" data-section-filter="content">Content</button><button class="section-chip" data-section-filter="style">Styles</button><button class="section-chip" data-section-filter="structure">Sections</button></div>
-<div class="sprout-program" id="sproutProgram"><div class="program-empty">Your program is empty.<br>Start with WHEN WEBSITE OPENS, then add content blocks.</div></div>
-<div class="builder-controls">
-<button class="soft" id="clearProgram">Clear</button><button class="primary" id="runSprout">▶ Run program</button>
-</div>
-<div class="design-hint">Select a block in your program to edit its settings. Use the arrows to change its order.</div>
-<div id="blockSettings" style="margin-top:12px"></div>
-</section>
-<section class="design-panel preview-panel">
-<div class="panel-head">LIVE WEBSITE PREVIEW <span class="pill">YOUR WEBSITE</span></div>
-<div class="preview-frame"><div class="site-preview" id="sitePreview"><div style="padding:45px 15px;text-align:center;color:#777;font-size:13px">Your website will appear here.<br>Add Sprout blocks and press Run program.</div></div></div>
-<div class="builder-controls"><button class="soft" id="exportSproutHtml">↓ Export HTML</button><button class="soft" id="openPreview">↗ Open preview</button></div>
-</section>
+<section class="page" id="games"><div class="game-grid"><aside class="game-menu"><h3>CHOOSE A GAME</h3><button class="game-choice active" data-game="maze"><span class="gicon">🤖</span><span><b>Robot Route</b><small>Sequence & directions</small></span></button><button class="game-choice" data-game="bugs"><span class="gicon">🐛</span><span><b>Bug Catcher</b><small>Events & quick reactions</small></span></button><button class="game-choice" data-game="logic"><span class="gicon">🧠</span><span><b>Pattern Hacker</b><small>Logic & patterns</small></span></button></aside>
+<div class="game-stage"><div class="stage-head"><div><h2 id="gameTitle">Robot Route</h2><p id="gameDesc">Program the robot to reach the glowing star.</p></div><div class="game-stats"><span class="stat" id="gameStat">LEVEL 1</span><span class="stat" id="scoreStat">SCORE 0</span></div></div><div class="game-area" id="gameArea"></div><div id="gameExtra"></div><div class="game-controls" id="gameControls"></div><div class="game-message" id="gameMessage">Choose your instructions, then run your program.</div></div></div></section>
+<section class="page" id="learn"><div class="learn-layout"><aside class="lesson-nav"><h3>YOUR LEARNING PATH</h3><div id="lessonNav"></div></aside><article class="lesson-content"><div class="lesson-tag" id="lessonTag">HTML · STARTER</div><h2 id="lessonTitle">Build your first webpage</h2><p id="lessonDesc"></p><div class="lesson-code" id="lessonCode"></div><div class="task-box"><h3 id="taskQuestion">Quick check</h3><p>Choose the best answer to check what you've learned.</p><div class="task-options" id="taskOptions"></div><div class="feedback" id="taskFeedback"></div></div><div class="game-controls"><button class="btn" id="prevLesson">← Previous</button><button class="btn primary" id="nextLesson">Next lesson →</button></div></article></div></section>
+<section class="page" id="studio"><div class="studio-layout">
+<aside class="studio-panel"><h3>BLOCK PALETTE</h3><div class="palette">
+<button class="p-start" data-block="start"><span>⚑</span> WHEN PAGE STARTS</button><button class="p-style" data-block="background"><span>◉</span> SET BACKGROUND</button><button class="p-content" data-block="heading"><span>H</span> ADD HEADING</button><button class="p-content" data-block="text"><span>≡</span> ADD TEXT</button><button class="p-content" data-block="button"><span>▣</span> ADD BUTTON</button><button class="p-content" data-block="image"><span>▧</span> ADD IMAGE</button><button class="p-structure" data-block="section"><span>▤</span> ADD SECTION</button><button class="p-structure" data-block="footer"><span>⌄</span> ADD FOOTER</button></div><p class="studio-note">Tap a block to add it to your program. Select a block to edit it. Use the arrows to change the order.</p></aside>
+<section class="studio-panel"><h3>YOUR PROGRAM <span id="blockCount" style="float:right;color:#ffb66e">0 BLOCKS</span></h3><div class="block-list" id="blockList"><div class="studio-note">Add blocks from the palette to start building.</div></div><div class="block-settings" id="blockSettings"></div><div class="game-controls" style="justify-content:flex-start"><button class="btn" id="clearBlocks">Clear</button><button class="btn primary" id="runBlocks">▶ Run</button></div></section>
+<section class="studio-panel preview-panel"><h3>LIVE WEBSITE PREVIEW <span style="float:right;color:#86dba8">● LIVE</span></h3><div class="preview-wrap"><div class="preview" id="preview"><div style="padding:50px 15px;text-align:center;color:#777">Your website will appear here.<br>Add a heading block to begin.</div></div></div><div class="game-controls" style="justify-content:flex-start"><button class="btn" id="exportPage">↓ Export HTML</button><button class="btn" id="openPage">Open preview ↗</button></div></section>
 </div></section>
 </div></main></div>
 <script>
-const titles={home:['CodeSprout','Play · Learn · Create'],game:['Try the Games','Program your explorer with simple instructions.'],learn:['Learn the Sprout Block Language','Discover coding one block at a time.'],design:['Block Design Studio','Build a real webpage using Sprout blocks.']};
-function openPage(name){
- if(!titles[name]||!document.getElementById(name))name='home';
- document.body.classList.toggle('mode-active',name!=='home');
- document.querySelectorAll('.page').forEach(p=>{const active=p.id===name;p.classList.toggle('active',active);p.setAttribute('aria-hidden',String(!active))});
- document.querySelectorAll('.rail [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
- document.getElementById('pageTitle').textContent=titles[name][0];
- document.getElementById('pageSubtitle').textContent=titles[name][1];
- const content=document.querySelector('.content');if(content)content.scrollTop=0;
+const app=document.getElementById('app'),pages=['home','games','learn','studio'],titles={home:['Welcome to CodeSprout','A creative place to learn how code works.'],games:['Coding Games','Play, experiment and learn through challenges.'],learn:['Learn to Code','Build your skills one small lesson at a time.'],studio:['Block Design Studio','Build a real webpage using visual code blocks.']};
+function openPage(id){if(!pages.includes(id))id='home';pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));app.classList.toggle('in-mode',id!=='home');document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSubtitle').textContent=titles[id][1];document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.querySelector('.content').scrollTop=0}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));document.getElementById('homeBtn').onclick=()=>openPage('home');
+// GAMES
+const gameArea=document.getElementById('gameArea'),gameExtra=document.getElementById('gameExtra'),gameControls=document.getElementById('gameControls');let currentGame='maze',score=0,mazeCommands=[],robot={x:0,y:0},bugTimer=null,bugScore=0,logicRound=0;
+const walls=[[2,0],[4,1],[1,2],[3,3],[6,3],[2,5],[5,5],[7,1]],dirs={UP:[0,-1],DOWN:[0,1],LEFT:[-1,0],RIGHT:[1,0]};
+function gameMessage(t){document.getElementById('gameMessage').textContent=t}
+function selectGame(id){currentGame=id;document.querySelectorAll('[data-game]').forEach(b=>b.classList.toggle('active',b.dataset.game===id));gameExtra.innerHTML='';gameControls.innerHTML='';if(bugTimer)clearInterval(bugTimer);
+if(id==='maze'){document.getElementById('gameTitle').textContent='Robot Route';document.getElementById('gameDesc').textContent='Build a sequence of directions to guide the robot to the star.';document.getElementById('gameStat').textContent='LEVEL 1';gameArea.innerHTML='<div class="maze" id="maze"></div>';gameExtra.innerHTML='<div class="command-row">'+['UP','LEFT','DOWN','RIGHT'].map(d=>'<button class="cmd" data-dir="'+d+'">'+d+'</button>').join('')+'</div><div class="game-controls"><button class="btn" id="clearRoute">Clear instructions</button><button class="btn primary" id="runRoute">▶ Run program</button></div>';document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{mazeCommands.push(b.dataset.dir);drawMaze()});document.getElementById('clearRoute').onclick=()=>{mazeCommands=[];robot={x:0,y:6};drawMaze();gameMessage('Instructions cleared. Plan a new route.')};document.getElementById('runRoute').onclick=runMaze;mazeCommands=[];robot={x:0,y:6};drawMaze();gameMessage('Add direction blocks, then run your program.')}
+if(id==='bugs'){document.getElementById('gameTitle').textContent='Bug Catcher';document.getElementById('gameDesc').textContent='Catch the coding bugs before the timer runs out. Watch how events work!';document.getElementById('gameStat').textContent='30 SECONDS';document.getElementById('scoreStat').textContent='SCORE '+bugScore;gameArea.innerHTML='<div class="catch-area" id="catchArea"><div style="position:absolute;inset:auto 0 0;height:42px;background:#294632"></div><div style="position:absolute;left:15px;top:12px;color:#c5e6d4;font-size:11px">TAP THE BUGS!</div></div>';gameControls.innerHTML='<button class="btn primary" id="startBugs">▶ Start game</button>';document.getElementById('startBugs').onclick=startBugs;gameMessage('Press start, then tap as many bugs as you can.')}
+if(id==='logic'){document.getElementById('gameTitle').textContent='Pattern Hacker';document.getElementById('gameDesc').textContent='Find the missing symbol to crack each pattern.';document.getElementById('gameStat').textContent='PUZZLE 1';gameArea.innerHTML='<div class="logic-card"><div class="eyebrow">CRACK THE SEQUENCE</div><div class="pattern" id="pattern"></div><div class="answer-grid" id="answers"></div></div>';gameControls.innerHTML='<button class="btn" id="nextPuzzle">Skip puzzle →</button>';document.getElementById('nextPuzzle').onclick=nextLogic;nextLogic()}
 }
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPage(b.dataset.open));document.getElementById('helpBtn').onclick=()=>alert('Choose a mode from the sidebar. In Block Design Studio, add Sprout blocks, edit their values and press Run program to build your website.');
-// Direction game
-const W=9,H=7,start={x:1,y:5},goal={x:7,y:1};const walls=[[3,0],[6,0],[2,1],[4,1],[6,2],[1,3],[5,3],[7,4],[2,5],[4,5],[6,6],[7,6]];
-let commands=[],pos={...start},moves=0;const dirs={NORTH:[0,-1],SOUTH:[0,1],WEST:[-1,0],EAST:[1,0]};
-function drawBoard(){let board=document.getElementById('board');board.innerHTML='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){let c=document.createElement('div');c.className='cell';if(walls.some(p=>p[0]===x&&p[1]===y))c.classList.add('wall');if(x===goal.x&&y===goal.y)c.classList.add('goal');if(x===pos.x&&y===pos.y){c.classList.add('player');let d=commands.length?commands[Math.max(0,moves-1)]:'EAST';c.style.setProperty('--rotation',{NORTH:'-90deg',SOUTH:'90deg',WEST:'180deg',EAST:'0deg'}[d])}board.append(c)}document.getElementById('movesStat').textContent='MOVES '+moves}
-function drawSequence(){let s=document.getElementById('sequence');s.innerHTML='';if(!commands.length)s.innerHTML='<div class="seq-empty">Add direction blocks to build your program.</div>';commands.forEach((d,i)=>{let el=document.createElement('div');el.className='seq-item';el.innerHTML='<span>'+({NORTH:'↑',SOUTH:'↓',WEST:'←',EAST:'→'}[d])+' '+d+'</span><button aria-label="Remove step">×</button>';el.querySelector('button').onclick=()=>{commands.splice(i,1);drawSequence()};s.append(el)});document.getElementById('stepCount').textContent=commands.length+' STEPS'}
-document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{commands.push(b.dataset.dir);drawSequence()});
-document.getElementById('resetGame').onclick=()=>{pos={...start};moves=0;commands=[];drawBoard();drawSequence();document.getElementById('gameMessage').textContent='Board reset. Build a new program.'};
-document.getElementById('runGame').onclick=()=>{pos={...start};moves=0;drawBoard();if(!commands.length){document.getElementById('gameMessage').textContent='Add some direction blocks first.';return}let i=0;document.getElementById('runGame').disabled=true;function step(){if(i>=commands.length){document.getElementById('runGame').disabled=false;document.getElementById('gameMessage').textContent=pos.x===goal.x&&pos.y===goal.y?'Amazing! You reached the star in '+moves+' moves!':'Program finished. Try changing your instructions to reach the star.';return}let [dx,dy]=dirs[commands[i]],nx=pos.x+dx,ny=pos.y+dy;i++;if(nx<0||nx>=W||ny<0||ny>=H||walls.some(p=>p[0]===nx&&p[1]===ny)){document.getElementById('runGame').disabled=false;document.getElementById('gameMessage').textContent='Oops! You hit an obstacle or the edge. Change your program and try again.';return}pos={x:nx,y:ny};moves++;drawBoard();if(pos.x===goal.x&&pos.y===goal.y){document.getElementById('runGame').disabled=false;document.getElementById('gameMessage').textContent='You made it! Great coding!';return}setTimeout(step,350)}document.getElementById('gameMessage').textContent='Running your program…';step()};
-drawBoard();drawSequence();
-// Lessons
+function drawMaze(){let m=document.getElementById('maze');if(!m)return;m.innerHTML='';for(let y=0;y<7;y++)for(let x=0;x<9;x++){let c=document.createElement('div');c.className='maze-cell';if(walls.some(w=>w[0]===x&&w[1]===y))c.classList.add('wall');if(x===8&&y===0){c.classList.add('goal');c.textContent='★'}if(x===robot.x&&y===robot.y){c.classList.add('player');c.textContent='🤖'}m.append(c)}document.getElementById('scoreStat').textContent='STEPS '+mazeCommands.length}
+function runMaze(){let x=0,y=6,i=0;robot={x,y};drawMaze();if(!mazeCommands.length){gameMessage('Add a few directions first!');return}const run=document.getElementById('runRoute');run.disabled=true;function tick(){if(i>=mazeCommands.length){run.disabled=false;gameMessage(x===8&&y===0?'Brilliant! The robot reached the star. +100 points!':'Program ended. Edit your instructions and try again.');if(x===8&&y===0){score+=100;document.getElementById('scoreStat').textContent='SCORE '+score}return}let d=dirs[mazeCommands[i++]],nx=x+d[0],ny=y+d[1];if(nx<0||nx>8||ny<0||ny>6||walls.some(w=>w[0]===nx&&w[1]===ny)){run.disabled=false;gameMessage('Crash! That move hits a wall. Change your code.');return}x=nx;y=ny;robot={x,y};drawMaze();if(x===8&&y===0){run.disabled=false;score+=100;document.getElementById('scoreStat').textContent='SCORE '+score;gameMessage('You did it! The robot found the star. +100 points!');return}setTimeout(tick,260)}tick()}
+function startBugs(){if(bugTimer)clearInterval(bugTimer);bugScore=0;let seconds=30;const area=document.getElementById('catchArea');area.innerHTML='<div style="position:absolute;inset:auto 0 0;height:42px;background:#294632"></div><div id="bugClock" style="position:absolute;right:12px;top:10px;color:white;font-weight:900">30s</div>';document.getElementById('scoreStat').textContent='SCORE 0';function spawn(){area.querySelectorAll('.catch-target').forEach(e=>e.remove());let bug=document.createElement('button');bug.className='catch-target';bug.textContent=['🐛','🪲','🐞'][Math.floor(Math.random()*3)];bug.style.left=(5+Math.random()*85)+'%';bug.style.top=(18+Math.random()*62)+'%';bug.onclick=()=>{bugScore+=10;document.getElementById('scoreStat').textContent='SCORE '+bugScore;bug.remove()};area.append(bug)}spawn();bugTimer=setInterval(()=>{seconds--;document.getElementById('bugClock').textContent=seconds+'s';spawn();if(seconds<=0){clearInterval(bugTimer);area.querySelectorAll('.catch-target').forEach(e=>e.remove());gameMessage('Time up! You caught '+bugScore/10+' bugs. Try to beat your score.')}},1000);gameMessage('Go! Tap the bugs as quickly as you can.')}
+const puzzles=[{p:'🔴  🔵  🔴  🔵  ?',a:['🔴','🟢','⭐'],c:0,why:'It alternates red, blue, red, blue, so red is next.'},{p:'1  ·  2  ·  4  ·  8  ·  ?',a:['10','12','16'],c:2,why:'Each number doubles: 1, 2, 4, 8, 16.'},{p:'▲  ▲  ●  ▲  ▲  ●  ?',a:['▲','●','■'],c:0,why:'The repeating group is triangle, triangle, circle.'},{p:'3  ·  6  ·  9  ·  12  ·  ?',a:['14','15','18'],c:1,why:'The pattern adds three each time.'}];
+function nextLogic(){let p=puzzles[logicRound%puzzles.length];document.getElementById('gameStat').textContent='PUZZLE '+(logicRound+1);document.getElementById('pattern').textContent=p.p;let a=document.getElementById('answers');a.innerHTML='';p.a.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{a.querySelectorAll('button').forEach(x=>x.disabled=true);b.style.background=i===p.c?'#245c40':'#6a3030';if(i===p.c){score+=25;document.getElementById('scoreStat').textContent='SCORE '+score;gameMessage('Correct! '+p.why);logicRound++}else gameMessage('Not quite. '+p.why)};a.append(b)});gameMessage('Choose the missing part of the pattern.')}
+document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>selectGame(b.dataset.game));selectGame('maze');
+// LEARNING
 const lessons=[
-{tag:'HTML · LESSON 1',title:'Your first webpage',desc:'HTML gives a webpage its structure. Tags describe headings, paragraphs, images and lots more. Most tags have an opening and a closing tag.',code:'<h1>Hello, world!</h1>\n<p>I made my first webpage.</p>',q:'Which tag makes the biggest heading?',opts:['<p>','<h1>','<img>'],a:1,why:'Correct! The h1 tag is the main, largest heading.'},
-{tag:'HTML · LESSON 2',title:'Add a link',desc:'The anchor tag creates a link. The href attribute tells the browser where the link should go.',code:'<a href="https://example.com">Visit this site</a>',q:'Which attribute contains the link address?',opts:['src','href','colour'],a:1,why:'That’s right. href stores the destination URL.'},
-{tag:'CSS · LESSON 3',title:'Style with colour',desc:'CSS controls how HTML looks. You can change text colour, backgrounds, spacing, borders and layouts.',code:'h1 {\n  color: orange;\n  font-size: 36px;\n}',q:'Which CSS property changes text colour?',opts:['background','font-size','color'],a:2,why:'Exactly! The color property changes text colour.'},
-{tag:'CSS · LESSON 4',title:'Create a gradient',desc:'A gradient blends two or more colours. Use it for backgrounds, buttons and creative effects.',code:'body {\n  background: linear-gradient(\n    120deg, orange, purple\n  );\n}',q:'Which CSS function creates this blend?',opts:['linear-gradient()','make-colour()','blend-text()'],a:0,why:'Yes! linear-gradient() blends colours along a line.'},
-{tag:'JAVASCRIPT · LESSON 5',title:'Make something happen',desc:'JavaScript adds behaviour to a page. You can respond to clicks, update text and build games.',code:'const button = document.querySelector("button");\nbutton.addEventListener("click", () => {\n  alert("Hello, coder!");\n});',q:'What does addEventListener do?',opts:['Listens for an event','Changes the font','Creates an image'],a:0,why:'Correct. It runs code when an event, such as a click, happens.'},
-{tag:'JAVASCRIPT · LESSON 6',title:'Use a variable',desc:'A variable stores information so your program can use it later. const creates a value that you do not reassign.',code:'const explorer = "Robo";\nlet score = 0;\nscore = score + 10;',q:'Which keyword is used for a variable that can be reassigned?',opts:['const','let','style'],a:1,why:'That’s right. let is useful when the value will change.'}
+{tag:'HTML · LESSON 01',title:'Build your first webpage',desc:'HTML is the structure of a webpage. Tags tell the browser what each part is: a heading, a paragraph, an image or a link. Try changing the words in this example.',code:'<h1>Hello, world!</h1>\n<p>I made my first webpage.</p>',q:'Which tag creates the main heading?',opts:['<p>','<h1>','<img>'],a:1,why:'Correct! h1 is the main heading tag.'},
+{tag:'HTML · LESSON 02',title:'Make a link',desc:'Links let people move between pages. The a tag creates a link and href stores the destination address.',code:'<a href="https://example.com">\n  Visit my favourite site\n</a>',q:'Which attribute stores the web address?',opts:['src','href','class'],a:1,why:'Exactly. href tells the browser where the link goes.'},
+{tag:'CSS · LESSON 03',title:'Add colour and style',desc:'CSS controls how a webpage looks. You can change colours, fonts, spacing, borders and much more.',code:'h1 {\n  color: orange;\n  font-size: 36px;\n}',q:'Which property changes the text colour?',opts:['color','padding','display'],a:0,why:'Yes! The color property sets the text colour.'},
+{tag:'CSS · LESSON 04',title:'Create a gradient',desc:'A gradient smoothly blends colours. It is useful for backgrounds, buttons and colourful page sections.',code:'body {\n  background: linear-gradient(\n    120deg, orange, purple\n  );\n}',q:'Which function makes a gradient?',opts:['blend()','linear-gradient()','colour-mix-up()'],a:1,why:'Right! linear-gradient() blends colours along a line.'},
+{tag:'JAVASCRIPT · LESSON 05',title:'Make a button work',desc:'JavaScript makes pages interactive. It can respond to clicks, update a score, move a character or show a message.',code:'button.addEventListener("click", () => {\n  alert("Hello, coder!");\n});',q:'What does a click event listener do?',opts:['Waits for a click','Changes the font','Makes an image'],a:0,why:'Correct! It runs code when the button is clicked.'},
+{tag:'SPROUT · LESSON 06',title:'Think in blocks',desc:'Visual programming uses blocks that fit together. Each block is an instruction. The order matters: first set the background, then add a heading, then add some text.',code:'WHEN PAGE STARTS\n  SET BACKGROUND TO ORANGE\n  ADD HEADING "Hello!"\n  ADD TEXT "I made this!"',q:'What does changing the order of blocks change?',opts:['The order actions happen','The screen size','The computer keyboard'],a:0,why:'Exactly. Your blocks run from top to bottom.'}
 ];let lessonIndex=0;
-function showLesson(){let l=lessons[lessonIndex];document.getElementById('lessonTag').textContent=l.tag;document.getElementById('lessonTitle').textContent=l.title;document.getElementById('lessonDesc').textContent=l.desc;document.getElementById('lessonCode').textContent=l.code;document.getElementById('quizQuestion').textContent=l.q;document.getElementById('quizFeedback').textContent='';let o=document.getElementById('quizOptions');o.innerHTML='';l.opts.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add(i===l.a?'correct':'wrong');document.getElementById('quizFeedback').textContent=i===l.a?l.why:'Not quite — have another look at the example.'};o.append(b)});document.querySelectorAll('#lessonList button').forEach((b,i)=>b.classList.toggle('active',i===lessonIndex))}
-lessons.forEach((l,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+l.title;b.onclick=()=>{lessonIndex=i;showLesson()};document.getElementById('lessonList').append(b)});showLesson();document.getElementById('nextLesson').onclick=()=>{lessonIndex=(lessonIndex+1)%lessons.length;showLesson()};document.getElementById('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(lessons[lessonIndex].code);document.getElementById('copyCode').textContent='Copied!';setTimeout(()=>document.getElementById('copyCode').textContent='Copy example',1200)}catch(e){document.getElementById('copyCode').textContent='Select code to copy'}};
-// Sprout Block Website Builder — executable visual website language
-const sproutProgram=document.getElementById('sproutProgram');
-const sitePreview=document.getElementById('sitePreview');
-let sproutBlocks=[],selectedBlock=-1,sectionFilter='all';
-const sproutDefaults={
- start:{label:'WHEN WEBSITE OPENS',kind:'start',value:'My Sprout Website'},
- background:{label:'SET PAGE BACKGROUND',kind:'background',value:'#fff4e8'},
- heading:{label:'ADD HEADING',kind:'heading',value:'Welcome to my website'},
- text:{label:'ADD TEXT',kind:'text',value:'I made this website with Sprout blocks!'},
- button:{label:'ADD BUTTON',kind:'button',value:'Explore more'},
- image:{label:'ADD IMAGE',kind:'image',value:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80'},
- section:{label:'ADD SECTION',kind:'section',value:'A section made with Sprout'},
- font:{label:'SET FONT STYLE',kind:'font',value:'Arial'},
- footer:{label:'ADD FOOTER',kind:'footer',value:'Made with Sprout'}
-};
-function addSproutBlock(type,insertAt=sproutBlocks.length){
- const d=sproutDefaults[type];if(!d)return;
- if(type==='start'&&sproutBlocks.some(b=>b.kind==='start')){selectedBlock=sproutBlocks.findIndex(b=>b.kind==='start');renderSproutProgram();return}
- sproutBlocks.splice(insertAt,0,{...d,id:Date.now()+Math.random()});selectedBlock=insertAt;renderSproutProgram();
-}
-function renderSproutProgram(){
- sproutProgram.innerHTML='';
- document.getElementById('blockCount').textContent=sproutBlocks.length+' BLOCKS';
- if(!sproutBlocks.length){sproutProgram.innerHTML='<div class="program-empty">Your program is empty.<br>Start with WHEN WEBSITE OPENS, then add content blocks.</div>';document.getElementById('blockSettings').innerHTML='';return}
- sproutBlocks.forEach((b,i)=>{
-  if(sectionFilter!=='all'&&sectionCategory(b.kind)!==sectionFilter)return;
-  const row=document.createElement('div');row.className='program-row'+(i===selectedBlock?' selected':'');row.dataset.index=i;row.draggable=true;row.addEventListener('click',()=>{selectedBlock=i;renderSproutProgram()});row.style.outline=i===selectedBlock?'2px solid #ff9a3c':'none';
-  const grip=document.createElement('span');grip.className='material-symbols-rounded program-grip';grip.textContent='drag_indicator';grip.title='Drag to reorder';const ico=document.createElement('span');ico.className='material-symbols-rounded program-icon';ico.textContent=blockIcon(b.kind);const label=document.createElement('span');label.textContent=(i+1)+'. '+b.label+'  ·  '+b.value;
-  const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{selectedBlock=i;renderSproutProgram()};
-  const up=document.createElement('button');up.textContent='↑';up.disabled=i===0;up.onclick=()=>{[sproutBlocks[i-1],sproutBlocks[i]]=[sproutBlocks[i],sproutBlocks[i-1]];selectedBlock=i-1;renderSproutProgram()};
-  const down=document.createElement('button');down.textContent='↓';down.disabled=i===sproutBlocks.length-1;down.onclick=()=>{[sproutBlocks[i+1],sproutBlocks[i]]=[sproutBlocks[i],sproutBlocks[i+1]];selectedBlock=i+1;renderSproutProgram()};
-  const del=document.createElement('button');del.textContent='×';del.onclick=()=>{sproutBlocks.splice(i,1);selectedBlock=Math.min(selectedBlock,sproutBlocks.length-1);renderSproutProgram()};
-  row.append(grip,ico,label,edit,up,down,del);row.onclick=e=>{if(e.target.tagName!=='BUTTON'){selectedBlock=i;renderSproutProgram()}};sproutProgram.append(row);
- });
- renderBlockSettings();
- sproutProgram.querySelectorAll('.program-row').forEach(el=>{el.addEventListener('dragstart',ev=>{ev.dataTransfer.setData('text/sprout-index',el.dataset.index);ev.dataTransfer.effectAllowed='move';el.classList.add('is-dragging')});el.addEventListener('dragend',()=>el.classList.remove('is-dragging'));el.addEventListener('dragover',ev=>{ev.preventDefault();el.classList.add('drop-target')});el.addEventListener('dragleave',()=>el.classList.remove('drop-target'));el.addEventListener('drop',ev=>{ev.preventDefault();el.classList.remove('drop-target');const from=Number(ev.dataTransfer.getData('text/sprout-index')),to=Number(el.dataset.index);if(Number.isInteger(from)&&from!==to){const [moved]=sproutBlocks.splice(from,1);sproutBlocks.splice(to,0,moved);selectedBlock=to;renderSproutProgram()}})});
-}
-function sectionCategory(kind){if(['start','section','footer'].includes(kind))return 'structure';if(['background','font'].includes(kind))return 'style';return 'content'}
-function blockIcon(kind){return ({start:'play_circle',background:'palette',heading:'title',text:'notes',button:'smart_button',image:'image',section:'view_agenda',font:'font_download',footer:'vertical_align_bottom'})[kind]||'extension'}
-function renderBlockSettings(){
- const host=document.getElementById('blockSettings'),b=sproutBlocks[selectedBlock];host.innerHTML='';
- if(!b)return;
- const title=document.createElement('div');title.className='builder-name';title.textContent='EDIT SELECTED BLOCK';host.append(title);
- let field;
- if(b.kind==='background'){field=document.createElement('input');field.type='color';field.value=b.value}
- else if(b.kind==='font'){field=document.createElement('select');['Arial','Google Sans','Georgia','Trebuchet MS','Courier New'].forEach(v=>{let o=document.createElement('option');o.value=v;o.textContent=v;field.append(o)});field.value=b.value}
- else {field=document.createElement('textarea');field.rows=b.kind==='text'?3:2;field.value=b.value;field.placeholder='Type your content here';}
- field.style.cssText='width:100%;border:1px solid #5a493d;border-radius:8px;padding:9px;background:#292421;color:#fff;font:12px inherit';
- field.oninput=()=>{b.value=field.value;renderSproutProgram();};host.append(field);
-}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function buildSproutHTML(){
- let bg='#fff4e8',font='Arial',body='',started=false;
- sproutBlocks.forEach(b=>{
-  const v=escapeHTML(b.value);
-  if(b.kind==='start'){started=true;body+='<nav class="site-nav"><span>'+v+'</span><span>Home　 About　 Contact</span></nav>'}
-  if(b.kind==='background')bg=b.value;
-  if(b.kind==='font')font=b.value;
-  if(b.kind==='heading')body+='<section class="site-hero"><h1>'+v+'</h1></section>';
-  if(b.kind==='text')body+='<section class="site-section"><p>'+v+'</p></section>';
-  if(b.kind==='button')body+='<section class="site-section" style="text-align:center"><button class="site-button">'+v+'</button></section>';
-  if(b.kind==='image')body+='<section class="site-section"><img class="site-image" src="'+escapeHTML(b.value)+'" alt="Website image"></section>';
-  if(b.kind==='section')body+='<section class="site-section" style="background:#f1f3f5"><h2>'+v+'</h2></section>';
-  if(b.kind==='footer')body+='<footer class="site-footer">'+v+'</footer>';
- });
- if(!started)body='<nav class="site-nav"><span>My Sprout Website</span><span>Home　 About</span></nav>'+body;
- if(!body)body='<div style="padding:30px;text-align:center;color:#777">Add some blocks to build your page.</div>';
- return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Sprout Website</title><style>*{box-sizing:border-box}body{margin:0;background:'+bg+';font-family:'+font+',sans-serif;color:#242424}.site-nav{padding:16px 22px;display:flex;justify-content:space-between;gap:10px;background:#fff;border-bottom:1px solid #eee;font-weight:bold}.site-hero{padding:55px 20px;text-align:center;background:#fff0df}.site-hero h1{font-size:clamp(26px,5vw,48px);margin:0}.site-section{padding:25px;max-width:1000px;margin:auto}.site-section p{line-height:1.7}.site-button{padding:12px 20px;background:#ff8a24;color:#241508;border:0;border-radius:9px;font-weight:bold}.site-image{display:block;max-width:100%;width:100%;max-height:300px;object-fit:cover;border-radius:12px}.site-footer{padding:20px;background:#25211f;color:white;text-align:center}</style></head><body>'+body+'</body></html>';
-}
-function runSprout(){
- const html=buildSproutHTML();const doc=new DOMParser().parseFromString(html,'text/html');
- sitePreview.innerHTML=doc.body.innerHTML;sitePreview.style.background=doc.body.style.background||'#fff';
- const bg=sproutBlocks.find(b=>b.kind==='background');if(bg)sitePreview.style.background=bg.value;
- const font=sproutBlocks.find(b=>b.kind==='font');if(font)sitePreview.style.fontFamily=font.value;
- sitePreview.querySelectorAll('img').forEach(img=>{img.onerror=()=>{img.style.display='none'}});
-}
-let activePaletteDrag=null,dragGhost=null,suppressPaletteClick=false;
-document.querySelectorAll('[data-section-filter]').forEach(btn=>btn.onclick=()=>{sectionFilter=btn.dataset.sectionFilter;document.querySelectorAll('[data-section-filter]').forEach(x=>x.classList.toggle('active',x===btn));renderSproutProgram()});
-document.querySelectorAll('[data-block]').forEach(btn=>{
- btn.setAttribute('draggable','true');
- btn.addEventListener('dragstart',ev=>{ev.dataTransfer.setData('text/sprout-block',btn.dataset.block);ev.dataTransfer.effectAllowed='copy'});
- btn.addEventListener('pointerdown',ev=>{
-  if(ev.button!==0)return;activePaletteDrag={type:btn.dataset.block,x:ev.clientX,y:ev.clientY,moved:false};
- });
-});
-document.addEventListener('pointermove',ev=>{
- if(!activePaletteDrag)return;
- if(Math.hypot(ev.clientX-activePaletteDrag.x,ev.clientY-activePaletteDrag.y)>7){
-  activePaletteDrag.moved=true;suppressPaletteClick=true;
-  if(!dragGhost){dragGhost=document.createElement('div');dragGhost.className='sprout-drag-ghost';dragGhost.innerHTML='<span class="material-symbols-rounded">'+blockIcon(sproutDefaults[activePaletteDrag.type].kind)+'</span>'+sproutDefaults[activePaletteDrag.type].label;document.body.append(dragGhost)}
-  dragGhost.style.left=ev.clientX+'px';dragGhost.style.top=ev.clientY+'px';
-  const target=document.elementFromPoint(ev.clientX,ev.clientY);
-  document.querySelectorAll('.sprout-drop-active').forEach(n=>n.classList.remove('sprout-drop-active'));
-  if(target&&(target.closest('#sproutProgram')||target.closest('.program-panel')))document.getElementById('sproutProgram').classList.add('sprout-drop-active');
- }
-});
-document.addEventListener('pointerup',ev=>{
- if(!activePaletteDrag)return;
- const d=activePaletteDrag;activePaletteDrag=null;
- if(dragGhost){dragGhost.remove();dragGhost=null}
- document.getElementById('sproutProgram').classList.remove('sprout-drop-active');
- if(d.moved){
-  const target=document.elementFromPoint(ev.clientX,ev.clientY);
-  if(target&&(target.closest('#sproutProgram')||target.closest('.program-panel'))){
-   let insert=sproutBlocks.length;const row=target.closest('.program-row');if(row)insert=Number(row.dataset.index);
-   sectionFilter='all';document.querySelectorAll('[data-section-filter]').forEach(x=>x.classList.toggle('active',x.dataset.sectionFilter==='all'));addSproutBlock(d.type,insert);
-  }
-  setTimeout(()=>{suppressPaletteClick=false},80);
- }
-});
-document.querySelectorAll('[data-block]').forEach(btn=>btn.addEventListener('click',ev=>{if(suppressPaletteClick){ev.preventDefault();ev.stopImmediatePropagation();return}addSproutBlock(btn.dataset.block)}));
-document.getElementById('clearProgram').onclick=()=>{sproutBlocks=[];selectedBlock=-1;renderSproutProgram();sitePreview.innerHTML='<div style="padding:45px 15px;text-align:center;color:#777;font-size:13px">Your website will appear here.</div>'};
-document.getElementById('runSprout').onclick=runSprout;
-document.getElementById('exportSproutHtml').onclick=()=>{const blob=new Blob([buildSproutHTML()],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-sprout-website.html';a.click();URL.revokeObjectURL(url)};
-document.getElementById('openPreview').onclick=()=>{const blob=new Blob([buildSproutHTML()],{type:'text/html'});const url=URL.createObjectURL(blob);window.open(url,'_blank','noopener')};
-renderSproutProgram();
+function showLesson(){let l=lessons[lessonIndex];['lessonTag','lessonTitle','lessonDesc','lessonCode','taskQuestion'].forEach((id,i)=>document.getElementById(id).textContent=[l.tag,l.title,l.desc,l.code,l.q][i]);document.getElementById('taskFeedback').textContent='';let opts=document.getElementById('taskOptions');opts.innerHTML='';l.opts.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{opts.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add(i===l.a?'correct':'wrong');document.getElementById('taskFeedback').textContent=i===l.a?l.why:'Have another look at the example and try the next lesson.'};opts.append(b)});document.getElementById('lessonNav').innerHTML='';lessons.forEach((x,i)=>{let b=document.createElement('button');b.className='lesson-item'+(i===lessonIndex?' active':'');b.innerHTML=(i+1)+'. '+x.title+'<small>'+x.tag.split(' · ')[0]+'</small>';b.onclick=()=>{lessonIndex=i;showLesson()};document.getElementById('lessonNav').append(b)})}
+document.getElementById('prevLesson').onclick=()=>{lessonIndex=Math.max(0,lessonIndex-1);showLesson()};document.getElementById('nextLesson').onclick=()=>{lessonIndex=(lessonIndex+1)%lessons.length;showLesson()};showLesson();
+// BLOCK WEBSITE STUDIO
+const defaults={start:{label:'WHEN PAGE STARTS',value:'My website',type:'start'},background:{label:'SET BACKGROUND',value:'#fff0df',type:'background'},heading:{label:'ADD HEADING',value:'Welcome to my website',type:'heading'},text:{label:'ADD TEXT',value:'I built this page using CodeSprout blocks.',type:'text'},button:{label:'ADD BUTTON',value:'Explore more',type:'button'},image:{label:'ADD IMAGE',value:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80',type:'image'},section:{label:'ADD SECTION',value:'A new section',type:'section'},footer:{label:'ADD FOOTER',value:'Made with CodeSprout',type:'footer'}};
+let blocks=[],selected=-1;const blockList=document.getElementById('blockList'),preview=document.getElementById('preview'),settings=document.getElementById('blockSettings');
+function addBlock(type){if(type==='start'&&blocks.some(b=>b.type==='start')){selected=blocks.findIndex(b=>b.type==='start');renderBlocks();return}blocks.push({...defaults[type],id:Date.now()+Math.random()});selected=blocks.length-1;renderBlocks()}
+document.querySelectorAll('[data-block]').forEach(b=>b.onclick=()=>addBlock(b.dataset.block));
+function renderBlocks(){blockList.innerHTML='';document.getElementById('blockCount').textContent=blocks.length+' BLOCKS';if(!blocks.length)blockList.innerHTML='<div class="studio-note">Your program is empty. Add a block from the palette to get started.</div>';blocks.forEach((b,i)=>{let row=document.createElement('div');row.className='code-block'+(i===selected?' selected':'');let label=document.createElement('span');label.className='block-label';label.textContent=(i+1)+'. '+b.label+' · '+b.value;row.append(label);let edit=document.createElement('button');edit.textContent='EDIT';edit.onclick=()=>{selected=i;renderBlocks()};let up=document.createElement('button');up.textContent='↑';up.disabled=i===0;up.onclick=()=>{[blocks[i-1],blocks[i]]=[blocks[i],blocks[i-1]];selected=i-1;renderBlocks()};let down=document.createElement('button');down.textContent='↓';down.disabled=i===blocks.length-1;down.onclick=()=>{[blocks[i+1],blocks[i]]=[blocks[i],blocks[i+1]];selected=i+1;renderBlocks()};let del=document.createElement('button');del.textContent='×';del.onclick=()=>{blocks.splice(i,1);selected=Math.min(selected,blocks.length-1);renderBlocks()};row.append(edit,up,down,del);row.onclick=e=>{if(e.target===row||e.target===label){selected=i;renderBlocks()}};blockList.append(row)});renderSettings()}
+function renderSettings(){settings.innerHTML='';if(selected<0||!blocks[selected])return;let b=blocks[selected];let l=document.createElement('label');l.textContent='EDIT BLOCK VALUE';let field=b.type==='background'?document.createElement('input'):document.createElement('textarea');if(b.type==='background'){field.type='color'}else field.rows=2;field.value=b.value;field.oninput=()=>{b.value=field.value;const label=blockList.children[selected]?.querySelector('.block-label');if(label)label.textContent=(selected+1)+'. '+b.label+' · '+b.value};settings.append(l,field)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildSite(){let bg='#fff0df',font='Arial',out='';blocks.forEach(b=>{let v=esc(b.value);if(b.type==='start')out+='<div class="nav">'+v+'</div>';if(b.type==='background')bg=b.value;if(b.type==='heading')out+='<section class="hero"><h1>'+v+'</h1></section>';if(b.type==='text')out+='<section class="section"><p>'+v+'</p></section>';if(b.type==='button')out+='<section class="section" style="text-align:center"><button class="cta">'+v+'</button></section>';if(b.type==='image')out+='<section class="section"><img style="width:100%;max-height:240px;object-fit:cover;border-radius:12px" src="'+esc(b.value)+'"></section>';if(b.type==='section')out+='<section class="section" style="background:#f1f1f1"><h2>'+v+'</h2></section>';if(b.type==='footer')out+='<div class="footer">'+v+'</div>'});return {html:out||'<p style="padding:30px;text-align:center;color:#777">Add blocks to create your page.</p>',bg}}
+function runBlocks(){let s=buildSite();preview.innerHTML=s.html;preview.style.background=s.bg;preview.querySelectorAll('img').forEach(i=>i.onerror=()=>i.style.display='none')}
+document.getElementById('runBlocks').onclick=runBlocks;document.getElementById('clearBlocks').onclick=()=>{blocks=[];selected=-1;renderBlocks();runBlocks()};document.getElementById('exportPage').onclick=()=>{let s=buildSite(),html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My CodeSprout Website</title><style>body{margin:0;font-family:Arial;background:'+s.bg+';color:#222}.nav{padding:16px 22px;background:white;font-weight:bold}.hero{padding:55px 20px;text-align:center;background:#fff0df}.hero h1{font-size:clamp(26px,5vw,48px)}.section{padding:25px;max-width:1000px;margin:auto;line-height:1.6}.cta{background:#ff922e;border:0;padding:12px 20px;border-radius:9px;font-weight:bold}.footer{background:#25211e;color:white;padding:20px;text-align:center}img{max-width:100%}</style></head><body>'+s.html+'</body></html>';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='my-codesprout-website.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};document.getElementById('openPage').onclick=()=>{let s=buildSite(),w=window.open('','_blank');if(w){w.document.write('<!doctype html><html><head><title>My CodeSprout Website</title></head><body style="margin:0;background:'+s.bg+';font-family:Arial">'+s.html+'</body></html>');w.document.close()}};renderBlocks();
 </script></body></html>
