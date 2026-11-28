@@ -13,30 +13,59 @@
 .design-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}.design-tools label{display:block;font-size:12px;font-weight:800;color:#66728b;margin:12px 0 5px}.design-tools input,.design-tools select,.design-tools textarea{width:100%;padding:9px;border:1px solid #dfe5ef;border-radius:9px;background:#fff;color:#28365e}.tool-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool-buttons button{padding:10px;border-radius:9px;background:#edf1fb;color:#394c91;font-weight:750}.canvas-wrap{min-height:440px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#f4f6fa,#f4f6fa 10px,#edf0f6 10px,#edf0f6 20px);border-radius:16px;padding:18px;overflow:auto}.design-canvas{width:min(100%,760px);aspect-ratio:16/9;background:#fff;border-radius:8px;box-shadow:0 10px 30px #1d2c5422;position:relative;overflow:hidden;touch-action:none}.shape{position:absolute;cursor:move;display:grid;place-items:center;user-select:none;min-width:35px;min-height:35px}.shape.selected{outline:2px dashed #344dba;outline-offset:4px}.shape.circle{border-radius:50%}.shape.textshape{font-weight:900;white-space:nowrap;padding:4px}.design-hint{font-size:12px;color:#7b88a0;margin-top:10px}
 @media(max-width:800px){.app{grid-template-columns:58px 1fr}.rail{padding:12px 4px}.rail button{width:46px;height:46px}.toolbar{padding:0 13px}.content{padding:13px}.tiles{grid-template-columns:1fr}.game-layout,.lesson-layout,.design-layout{grid-template-columns:1fr}.blocks-panel{order:2}.board-panel{order:1}.board{max-width:550px}.hero-mark{display:none}.design-layout{display:flex;flex-direction:column}.design-tools{order:2}.canvas-wrap{min-height:300px}.lesson-list{display:grid;grid-template-columns:repeat(2,1fr)}}
 @media(max-width:450px){.toolbar h1{font-size:17px}.pill{display:none}.board{gap:3px}.cell{border-radius:6px}.stats{gap:4px}.stat{padding:6px}.hero{padding:20px}.top{height:42px}.app{height:calc(100dvh - 42px)}}
-</style></head>
+
+:root{--ink:#f7f3ef;--muted:#aaa19b;--line:#38302b}
+html,body{background:#11100f;color:#f7f3ef;font-family:"Google Sans","DM Sans",Arial,sans-serif}
+.top{height:58px;background:#171514;border-bottom:1px solid #302925;padding:0 26px}.brand{font-size:16px}.logo{width:36px;height:36px;border-radius:50%;background:#ff8a24;box-shadow:0 0 26px #ff821c65;color:transparent;font-size:0}
+.app{height:calc(100dvh - 58px);grid-template-columns:76px 1fr;background:#11100f}.rail{background:#171514;border-right:1px solid #302a27}.rail button{color:#aaa19b;font-size:0}.rail button .material-symbols-rounded{font-size:23px}.rail button.active{background:#ff8a24;color:#20130b;box-shadow:0 5px 0 #a64d12}
+.workspace,.content{background:#11100f}.toolbar{height:64px;background:#171514;border-color:#302a27;color:#f8f4f0}.toolbar p{color:#aaa19b}.pill{background:#302219;color:#ffb66e}
+#home{max-width:none;min-height:100%;padding:clamp(22px,4vw,52px);position:relative;isolation:isolate}
+#home:before{content:"";position:absolute;z-index:-1;width:min(58vw,700px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#ffad54 0,#ff8a24 43%,#df5b12 70%,#8c330d 100%);top:50%;left:50%;transform:translate(-50%,-48%);box-shadow:0 0 100px #ff7b1c22}
+#home:after{content:"";position:absolute;z-index:-1;width:min(66vw,790px);aspect-ratio:1;border:1px solid #ffb15b30;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-48%);box-shadow:0 0 0 38px #ff9b3c08,0 0 0 78px #ff9b3c05}
+#home .hero{background:transparent;border:0;box-shadow:none;padding:8px 0 28px;display:block;text-align:center;max-width:850px;margin:auto}
+#home .hero h2{font-size:clamp(32px,5vw,58px);line-height:1.05;letter-spacing:-2.5px;color:#fff;margin:0 0 13px}
+#home .hero p{color:#f0dfd0;margin:auto;max-width:570px;font-size:15px;line-height:1.65}
+#home .hero-mark{display:none}
+#home .section-title{color:#fff;text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:2px;margin:12px 0 18px}
+#home .tiles{max-width:1120px;margin:auto;gap:18px}
+#home .tile{background:#201c1a;border:1px solid #45352b;border-radius:22px;color:#f7f3ef;padding:0 0 20px;min-height:0;overflow:hidden;box-shadow:0 18px 45px #08070666;transition:.22s}
+#home .tile:hover{transform:translateY(-7px);border-color:#ff963d;box-shadow:0 24px 55px #0008}
+#home .tile-art{height:clamp(135px,18vw,210px);overflow:hidden;background:#29211c}
+#home .tile-art img{width:100%;height:100%;object-fit:cover;display:block}
+#home .tile-copy{padding:18px 20px 0}
+#home .tile h3{font-size:18px;margin:0 0 8px;color:#fff}
+#home .tile p{color:#bcb2ab;font-size:13px;line-height:1.55}
+#home .tile .tile-icon{display:none}
+#home .tiles+.section-title{margin-top:30px}
+#home .tiles:last-child{max-width:900px}
+#home .tiles:last-child .tile{padding:18px;min-height:120px}
+#home .tiles:last-child .tile .tile-icon{display:grid;width:38px;height:38px;background:#38271b;color:#ffad61;border-radius:12px;font-size:19px;margin:0 0 12px}
+#home .tiles:last-child .tile h3{font-size:15px}
+@media(max-width:800px){.app{grid-template-columns:58px 1fr}.top{height:52px}.app{height:calc(100dvh - 52px)}#home{padding:22px 15px}#home:before{width:94vw;top:43%}#home:after{width:108vw;top:43%}#home .hero{padding:8px 0 23px}#home .tiles{grid-template-columns:1fr;max-width:540px}#home .tile{display:grid;grid-template-columns:125px 1fr;align-items:center;padding:0;min-height:118px}#home .tile-art{height:100%;min-height:118px}#home .tile-copy{padding:12px 15px}#home .tiles:last-child .tile{display:block}}
+@media(max-width:450px){.top{height:48px}.app{height:calc(100dvh - 48px)}.top>div:last-child{display:none}#home .hero h2{font-size:34px;letter-spacing:-1.5px}#home .hero p{font-size:13px}#home .tile{grid-template-columns:105px 1fr}#home .tile-art{min-height:110px}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet"></head>
 <body>
-<div class="top"><div class="brand"><span class="logo">✦</span> CodeSprout</div><div>CODING · CREATIVITY · CHALLENGES</div></div>
+<div class="top"><div class="brand"><span class="logo"></span> CodeSprout</div><div>PLAY · LEARN · CREATE</div></div>
 <div class="app">
 <nav class="rail" aria-label="Main navigation">
-<button class="active" data-page="home" title="Home">⌂</button><button data-page="game" title="Direction game">➤</button><button data-page="learn" title="Learn to code">⌘</button><button data-page="design" title="Design studio">▧</button><div class="spacer"></div><button id="helpBtn" title="Help">?</button>
+<button class="active" data-page="home" title="Home"><span class="material-symbols-rounded">home</span></button><button data-page="game" title="Try the Games"><span class="material-symbols-rounded">sports_esports</span></button><button data-page="learn" title="Learn Sprout"><span class="material-symbols-rounded">code</span></button><button data-page="design" title="Block Design Studio"><span class="material-symbols-rounded">web</span></button><div class="spacer"></div><button id="helpBtn" title="Help"><span class="material-symbols-rounded">help</span></button>
 </nav>
 <main class="workspace">
 <header class="toolbar"><div class="toolbar-left"><div><h1 id="pageTitle">Welcome to CodeSprout</h1><p id="pageSubtitle">Make things. Learn code. Solve challenges.</p></div></div><span class="pill">CREATIVE CODING STUDIO</span></header>
 <div class="content">
 <section class="page active" id="home">
-<div class="hero"><div><h2>Think it. Build it. Code it.</h2><p>Explore programming with friendly lessons, create your own designs, or use code blocks to guide a character through a maze.</p></div><div class="hero-mark">✦</div></div>
-<div class="section-title">Choose your playground</div>
+<div class="hero"><h2>Grow your ideas with code.</h2><p>Play, learn and create with Sprout — a friendly block language that turns your ideas into things you can build.</p></div>
+<div class="section-title">Choose where to begin</div>
 <div class="tiles">
-<button class="tile" data-open="game"><div class="tile-icon">➤</div><h3>Direction Game</h3><p>Build a sequence of directions and guide your explorer to the star. Avoid the bushes!</p></button>
-<button class="tile" data-open="learn"><div class="tile-icon">⌘</div><h3>Learn to Code</h3><p>Start with HTML, CSS and JavaScript. Learn a concept, see an example and try a challenge.</p></button>
-<button class="tile" data-open="design"><div class="tile-icon">▧</div><h3>Design Studio</h3><p>Make posters, scenes and graphics with shapes, text, colours and your imagination.</p></button>
+<button class="tile" data-open="game"><div class="tile-art"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85" alt="Game world"></div><div class="tile-copy"><h3>Try the Games</h3><p>Put your coding skills to the test. Guide your explorer through puzzles using directions and logic.</p></div></button>
+<button class="tile" data-open="learn"><div class="tile-art"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=85" alt="Retro computer"></div><div class="tile-copy"><h3>Learn the Sprout Block Language</h3><p>Discover how blocks work, build instructions and learn the ideas behind coding step by step.</p></div></button>
+<button class="tile" data-open="design"><div class="tile-art"><img src="https://images.unsplash.com/photo-1558655146-9f40138ed85a?auto=format&fit=crop&w=900&q=85" alt="Creative design workspace"></div><div class="tile-copy"><h3>Block Design Studio</h3><p>Create your own page or website by connecting Sprout blocks. Design it, arrange it and bring it to life.</p></div></button>
 </div>
-<div class="section-title">Your creative toolkit</div><div class="tiles">
-<div class="tile"><div class="tile-icon">⚡</div><h3>Experiment</h3><p>Change your code and see what happens. There is more than one way to solve a problem.</p></div>
-<div class="tile"><div class="tile-icon">◎</div><h3>Think like a programmer</h3><p>Break a big idea into small instructions and test each step.</p></div>
-<div class="tile"><div class="tile-icon">★</div><h3>Make it yours</h3><p>Save your designs as images and keep experimenting.</p></div>
-</div>
-</section>
+<div class="section-title">A place to experiment, discover and make</div><div class="tiles">
+<div class="tile"><div class="tile-icon"><span class="material-symbols-rounded">lightbulb</span></div><h3>Think creatively</h3><p>Try ideas, change things and find your own solutions.</p></div>
+<div class="tile"><div class="tile-icon"><span class="material-symbols-rounded">account_tree</span></div><h3>Build step by step</h3><p>Turn big ideas into small, clear instructions.</p></div>
+<div class="tile"><div class="tile-icon"><span class="material-symbols-rounded">rocket_launch</span></div><h3>Make something yours</h3><p>Experiment with code and create something to share.</p></div>
+</div></section>
 <section class="page" id="game">
 <div class="game-layout">
 <div class="blocks-panel"><div class="panel-head">CODE BLOCKS <span class="pill">DRAG NOT NEEDED</span></div>
@@ -65,7 +94,7 @@
 </section>
 </div></main></div>
 <script>
-const titles={home:['Welcome to CodeSprout','Make things. Learn code. Solve challenges.'],game:['Direction Game','Program your explorer with simple instructions.'],learn:['Learn to Code','Small lessons to help you build real things.'],design:['Design Studio','Create a design and make it your own.']};
+const titles={home:['Welcome to CodeSprout','Play. Learn. Create.'],game:['Try the Games','Program your explorer with simple instructions.'],learn:['Learn the Sprout Block Language','Discover coding one block at a time.'],design:['Block Design Studio','Create a page or website with Sprout blocks.']};
 function openPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.rail [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('pageTitle').textContent=titles[name][0];document.getElementById('pageSubtitle').textContent=titles[name][1]}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPage(b.dataset.open));document.getElementById('helpBtn').onclick=()=>alert('CodeSprout has three playgrounds: Direction Game, Learn to Code and Design Studio. Choose one from the left menu.');
 // Direction game
