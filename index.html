@@ -43,11 +43,111 @@ html,body{background:#11100f;color:#f7f3ef;font-family:"Google Sans","DM Sans",A
 #home .tiles:last-child .tile h3{font-size:15px}
 @media(max-width:800px){.app{grid-template-columns:58px 1fr}.top{height:52px}.app{height:calc(100dvh - 52px)}#home{padding:22px 15px}#home:before{width:94vw;top:43%}#home:after{width:108vw;top:43%}#home .hero{padding:8px 0 23px}#home .tiles{grid-template-columns:1fr;max-width:540px}#home .tile{display:grid;grid-template-columns:125px 1fr;align-items:center;padding:0;min-height:118px}#home .tile-art{height:100%;min-height:118px}#home .tile-copy{padding:12px 15px}#home .tiles:last-child .tile{display:block}}
 @media(max-width:450px){.top{height:48px}.app{height:calc(100dvh - 48px)}.top>div:last-child{display:none}#home .hero h2{font-size:34px;letter-spacing:-1.5px}#home .hero p{font-size:13px}#home .tile{grid-template-columns:105px 1fr}#home .tile-art{min-height:110px}}
+
+/* Tablet-first app shell and Sprout website builder */
+html,body{background:#11100f;color:#f7f3ef;font-family:"Google Sans","DM Sans",Arial,sans-serif}
+.top{height:48px;background:#171514;border-bottom:1px solid #302925}
+.app{height:calc(100dvh - 48px);display:grid;grid-template-columns:1fr;min-height:0}
+.rail{display:none}
+body.mode-active .app{grid-template-columns:68px minmax(0,1fr)}
+body.mode-active .rail{display:flex;background:#191615;border-right:1px solid #342b25}
+.rail button{color:#c4b8ae}
+.rail button.active{background:#ff8a24;color:#241508;box-shadow:0 4px 0 #a64d12}
+.workspace{min-width:0;min-height:0;background:#11100f}
+.toolbar{height:56px;flex:none;background:#191615;border-color:#342b25;color:#fff;padding:0 18px}
+.toolbar h1{font-size:18px}.toolbar p{color:#b8aaa0}
+.content{padding:12px;background:#11100f;overflow:hidden}
+body:not(.mode-active) .toolbar{display:none}
+body:not(.mode-active) .content{padding:0;overflow:hidden}
+#home{height:100%;max-width:none;min-height:0;padding:clamp(14px,2.1vh,24px) clamp(16px,3vw,42px);display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;overflow:hidden}
+#home:before{content:"";position:absolute;z-index:-1;width:min(65vh,58vw);aspect-ratio:1;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 35%,#ffb35d 0,#ff8b25 48%,#d95712 78%,#762809 100%);box-shadow:0 0 100px #ff791c26}
+#home:after{content:"";position:absolute;z-index:-1;width:min(74vh,68vw);aspect-ratio:1;border:1px solid #ffb15b35;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%);box-shadow:0 0 0 28px #ff9b3c08,0 0 0 58px #ff9b3c05}
+#home .hero{background:transparent;border:0;box-shadow:none;display:block;text-align:center;padding:0 0 clamp(15px,2.2vh,24px);margin:0 auto;max-width:760px}
+#home .hero h2{font-size:clamp(29px,4.2vw,52px);letter-spacing:-1.8px;line-height:1.04;margin:0 0 8px;color:white}
+#home .hero p{font-size:clamp(12px,1.3vw,15px);color:#f7dfc9;line-height:1.5}
+#home .hero-mark{display:none}
+#home .section-title{margin:0 0 12px;text-align:center;text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#fff}
+#home .tiles{width:min(1100px,100%);margin:0 auto;gap:clamp(10px,1.5vw,18px);grid-template-columns:repeat(3,minmax(0,1fr))}
+#home .tile{padding:0;background:#201b18;border:1px solid #49372a;border-radius:19px;min-height:0;overflow:hidden;box-shadow:0 15px 38px #0006;color:#fff;transition:transform .18s,border-color .18s;display:flex;flex-direction:column}
+#home .tile:hover{transform:translateY(-4px);border-color:#ff9b46}
+#home .tile-art{height:clamp(100px,17vh,165px);flex:none;overflow:hidden;background:#30231a}
+#home .tile-art img{display:block;width:100%;height:100%;object-fit:cover}
+#home .tile-copy{padding:clamp(11px,1.5vw,18px);text-align:left}
+#home .tile h3{font-size:clamp(14px,1.45vw,18px);margin:0 0 6px;color:#fff;line-height:1.25}
+#home .tile p{font-size:clamp(11px,1.1vw,13px);line-height:1.4;color:#c5b7ad;margin:0}
+#home .tiles+.section-title{display:none}
+#home .tiles:last-child{display:none}
+#design{height:100%;max-width:none;min-height:0}
+#design .design-layout{height:100%;display:grid;grid-template-columns:minmax(190px,230px) minmax(220px,1fr) minmax(280px,1.15fr);gap:10px;min-height:0}
+#design .design-panel{background:#1b1918;border:1px solid #39302b;color:#f6eee8;border-radius:13px;padding:12px;min-width:0;min-height:0;overflow:auto}
+#design .panel-head{color:#fff;font-size:12px;letter-spacing:.6px}
+#design .design-tools label{color:#c4b4a8}
+#design .design-tools input,#design .design-tools select{background:#292421;color:#fff;border:1px solid #514239}
+#design .tool-buttons button{background:#30251e;color:#ffc18b;border:1px solid #57402e}
+#design .primary{background:#ff8a24;color:#241508;box-shadow:0 3px 0 #a64d12}
+#design .soft{background:#332a25;color:#f3dfcf}
+#design .design-hint{color:#b8aaa0}
+#design .sprout-palette{display:flex;flex-direction:column;gap:7px}
+#design .sprout-block{width:100%;display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;color:#fff;text-align:left;font-size:12px;font-weight:750;box-shadow:0 3px 0 #0004}
+#design .sprout-block .material-symbols-rounded{font-size:18px}
+#design .sprout-block.structure{background:#a34da8}
+#design .sprout-block.style{background:#d8752d}
+#design .sprout-block.content{background:#357b9f}
+#design .sprout-block.action{background:#4a8b61}
+#design .sprout-program{display:flex;flex-direction:column;gap:7px;min-height:100px}
+#design .program-empty{border:1px dashed #63564c;color:#b8aaa0;padding:22px 10px;text-align:center;border-radius:10px;font-size:12px;line-height:1.5}
+#design .program-row{display:flex;align-items:center;gap:7px;padding:9px;border-radius:9px;background:#33251d;border-left:4px solid #ff922f;font-size:11px;color:#fff}
+#design .program-row span{flex:1}
+#design .program-row button{background:#513426;color:#ffd7b5;border-radius:6px;padding:4px 7px}
+#design .preview-panel{display:flex;flex-direction:column;min-height:0}
+#design .preview-frame{flex:1;min-height:0;background:#dedede;border-radius:9px;padding:8px;display:flex;overflow:auto}
+#design .site-preview{width:100%;min-height:100%;background:white;color:#242424;border-radius:5px;overflow:auto;font-family:Arial,sans-serif}
+#design .site-preview .site-nav{padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-bottom:1px solid #eee;font-size:13px;font-weight:700}
+#design .site-preview .site-hero{padding:clamp(22px,4vh,48px) 22px;text-align:center;background:#fff4e8}
+#design .site-preview h1{font-size:clamp(22px,2.5vw,38px);margin:0 0 10px}
+#design .site-preview p{font-size:13px;line-height:1.55}
+#design .site-preview .site-button{display:inline-block;border:0;border-radius:8px;padding:10px 16px;margin-top:8px;background:#ff8a24;color:#241508;font-weight:700}
+#design .site-preview .site-section{padding:20px}
+#design .site-preview .site-image{width:100%;height:100px;object-fit:cover;border-radius:9px}
+#design .site-preview .site-footer{padding:14px;background:#222;color:white;font-size:11px}
+#design .builder-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#design .builder-controls button{font-size:11px;padding:8px 10px}
+#design .builder-name{font-size:11px;color:#b9aaa0;margin-bottom:8px}
+@media(max-width:900px){
+ body.mode-active .app{grid-template-columns:58px minmax(0,1fr)}
+ #design .design-layout{grid-template-columns:minmax(155px,190px) minmax(190px,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ #design .palette-panel{grid-row:1/3}
+ #design .program-panel,#design .preview-panel{min-height:0}
+ #design .preview-frame{min-height:0}
+}
+@media(max-width:650px){
+ #home{padding:12px}
+ #home .tiles{grid-template-columns:1fr;max-width:480px;gap:8px}
+ #home .tile{display:grid;grid-template-columns:95px 1fr;flex-direction:row;min-height:0}
+ #home .tile-art{height:76px}
+ #home .hero{padding-bottom:12px}
+ #home .hero h2{font-size:30px}
+ #home .hero p{font-size:12px}
+ #home:before{width:95vw}#home:after{width:110vw}
+ #design{overflow:auto}
+ #design .design-layout{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto auto}
+ #design .palette-panel{grid-row:auto}
+ #design .sprout-palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #design .preview-frame{min-height:330px}
+ #design .program-panel{max-height:250px}
+}
+@media(min-width:651px) and (max-height:700px){
+ #home .hero{padding-bottom:10px}
+ #home .hero h2{font-size:34px}
+ #home .tile-art{height:105px}
+ #home:before{width:min(58vh,55vw)}
+}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet"></head>
 <body>
 <div class="top"><div class="brand"><span class="logo"></span> CodeSprout</div><div>PLAY · LEARN · CREATE</div></div>
 <div class="app">
 <nav class="rail" aria-label="Main navigation">
+<button data-page="home" title="Back to home"><span class="material-symbols-rounded">arrow_back</span></button>
 <button class="active" data-page="home" title="Home"><span class="material-symbols-rounded">home</span></button><button data-page="game" title="Try the Games"><span class="material-symbols-rounded">sports_esports</span></button><button data-page="learn" title="Learn Sprout"><span class="material-symbols-rounded">code</span></button><button data-page="design" title="Block Design Studio"><span class="material-symbols-rounded">web</span></button><div class="spacer"></div><button id="helpBtn" title="Help"><span class="material-symbols-rounded">help</span></button>
 </nav>
 <main class="workspace">
@@ -81,22 +181,43 @@ html,body{background:#11100f;color:#f7f3ef;font-family:"Google Sans","DM Sans",A
 <div class="editor-panel lesson-body"><div class="panel-head"><span id="lessonTag">HTML BASICS</span><span class="pill">BEGINNER</span></div><h2 id="lessonTitle">Your first webpage</h2><p id="lessonDesc"></p><div class="code" id="lessonCode"></div><div class="lesson-actions"><button class="primary" id="copyCode">Copy example</button><button class="soft" id="nextLesson">Next lesson →</button></div><div class="quiz" id="quiz"><b id="quizQuestion"></b><div id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p></div></div></div>
 </section>
 <section class="page" id="design">
-<div class="design-layout"><aside class="design-panel design-tools"><div class="panel-head">DESIGN TOOLS</div>
-<label for="shapeColor">Shape colour</label><input id="shapeColor" type="color" value="#ff9140">
-<label for="shapeText">Text</label><input id="shapeText" value="My design" maxlength="40">
-<label>ADD TO CANVAS</label><div class="tool-buttons"><button id="addRect">＋ Rectangle</button><button id="addCircle">＋ Circle</button><button id="addText">＋ Text</button><button id="addStar">＋ Star</button></div>
-<label for="bgColor">Canvas background</label><input id="bgColor" type="color" value="#fff4df">
-<label for="shapeSize">Selected size</label><input id="shapeSize" type="range" min="35" max="260" value="110">
-<div class="tool-buttons" style="margin-top:13px"><button id="deleteShape">Delete selected</button><button id="clearCanvas">Clear canvas</button></div>
-<button class="primary" id="downloadDesign" style="width:100%;margin-top:14px">↓ Download PNG</button>
-<div class="design-hint">Select and drag objects to arrange them. Choose a colour before adding a new object.</div>
-</aside><div class="design-panel"><div class="panel-head">YOUR CANVAS <span class="pill">16:9 ARTBOARD</span></div><div class="canvas-wrap"><div class="design-canvas" id="designCanvas"></div></div></div></div>
+<div class="design-layout">
+<aside class="design-panel palette-panel">
+<div class="panel-head">SPROUT BLOCKS</div>
+<div class="builder-name">Click a block to add it to your website program.</div>
+<div class="sprout-palette">
+<button class="sprout-block structure" data-block="start"><span class="material-symbols-rounded">play_circle</span> WHEN WEBSITE OPENS</button>
+<button class="sprout-block style" data-block="background"><span class="material-symbols-rounded">palette</span> SET PAGE BACKGROUND</button>
+<button class="sprout-block content" data-block="heading"><span class="material-symbols-rounded">title</span> ADD HEADING</button>
+<button class="sprout-block content" data-block="text"><span class="material-symbols-rounded">notes</span> ADD TEXT</button>
+<button class="sprout-block content" data-block="button"><span class="material-symbols-rounded">smart_button</span> ADD BUTTON</button>
+<button class="sprout-block content" data-block="image"><span class="material-symbols-rounded">image</span> ADD IMAGE</button>
+<button class="sprout-block structure" data-block="section"><span class="material-symbols-rounded">view_agenda</span> ADD SECTION</button>
+<button class="sprout-block style" data-block="font"><span class="material-symbols-rounded">font_download</span> SET FONT STYLE</button>
+<button class="sprout-block action" data-block="footer"><span class="material-symbols-rounded">vertical_align_bottom</span> ADD FOOTER</button>
+</div>
+</aside>
+<section class="design-panel program-panel">
+<div class="panel-head">MY SPROUT PROGRAM <span class="pill" id="blockCount">0 BLOCKS</span></div>
+<div class="builder-name">Your blocks run from top to bottom to build the page.</div>
+<div class="sprout-program" id="sproutProgram"><div class="program-empty">Your program is empty.<br>Start with WHEN WEBSITE OPENS, then add content blocks.</div></div>
+<div class="builder-controls">
+<button class="soft" id="clearProgram">Clear</button><button class="primary" id="runSprout">▶ Run program</button>
+</div>
+<div class="design-hint">Select a block in your program to edit its settings. Use the arrows to change its order.</div>
+<div id="blockSettings" style="margin-top:12px"></div>
 </section>
+<section class="design-panel preview-panel">
+<div class="panel-head">LIVE WEBSITE PREVIEW <span class="pill">YOUR WEBSITE</span></div>
+<div class="preview-frame"><div class="site-preview" id="sitePreview"><div style="padding:45px 15px;text-align:center;color:#777;font-size:13px">Your website will appear here.<br>Add Sprout blocks and press Run program.</div></div></div>
+<div class="builder-controls"><button class="soft" id="exportSproutHtml">↓ Export HTML</button><button class="soft" id="openPreview">↗ Open preview</button></div>
+</section>
+</div></section>
 </div></main></div>
 <script>
-const titles={home:['Welcome to CodeSprout','Play. Learn. Create.'],game:['Try the Games','Program your explorer with simple instructions.'],learn:['Learn the Sprout Block Language','Discover coding one block at a time.'],design:['Block Design Studio','Create a page or website with Sprout blocks.']};
-function openPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.rail [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('pageTitle').textContent=titles[name][0];document.getElementById('pageSubtitle').textContent=titles[name][1]}
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPage(b.dataset.open));document.getElementById('helpBtn').onclick=()=>alert('CodeSprout has three playgrounds: Direction Game, Learn to Code and Design Studio. Choose one from the left menu.');
+const titles={home:['CodeSprout','Play · Learn · Create'],game:['Try the Games','Program your explorer with simple instructions.'],learn:['Learn the Sprout Block Language','Discover coding one block at a time.'],design:['Block Design Studio','Build a real webpage using Sprout blocks.']};
+function openPage(name){document.body.classList.toggle('mode-active',name!=='home');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.rail [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('pageTitle').textContent=titles[name][0];document.getElementById('pageSubtitle').textContent=titles[name][1]}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPage(b.dataset.open));document.getElementById('helpBtn').onclick=()=>alert('Choose a mode from the sidebar. In Block Design Studio, add Sprout blocks, edit their values and press Run program to build your website.');
 // Direction game
 const W=9,H=7,start={x:1,y:5},goal={x:7,y:1};const walls=[[3,0],[6,0],[2,1],[4,1],[6,2],[1,3],[5,3],[7,4],[2,5],[4,5],[6,6],[7,6]];
 let commands=[],pos={...start},moves=0;const dirs={NORTH:[0,-1],SOUTH:[0,1],WEST:[-1,0],EAST:[1,0]};
@@ -117,14 +238,82 @@ const lessons=[
 ];let lessonIndex=0;
 function showLesson(){let l=lessons[lessonIndex];document.getElementById('lessonTag').textContent=l.tag;document.getElementById('lessonTitle').textContent=l.title;document.getElementById('lessonDesc').textContent=l.desc;document.getElementById('lessonCode').textContent=l.code;document.getElementById('quizQuestion').textContent=l.q;document.getElementById('quizFeedback').textContent='';let o=document.getElementById('quizOptions');o.innerHTML='';l.opts.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add(i===l.a?'correct':'wrong');document.getElementById('quizFeedback').textContent=i===l.a?l.why:'Not quite — have another look at the example.'};o.append(b)});document.querySelectorAll('#lessonList button').forEach((b,i)=>b.classList.toggle('active',i===lessonIndex))}
 lessons.forEach((l,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+l.title;b.onclick=()=>{lessonIndex=i;showLesson()};document.getElementById('lessonList').append(b)});showLesson();document.getElementById('nextLesson').onclick=()=>{lessonIndex=(lessonIndex+1)%lessons.length;showLesson()};document.getElementById('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(lessons[lessonIndex].code);document.getElementById('copyCode').textContent='Copied!';setTimeout(()=>document.getElementById('copyCode').textContent='Copy example',1200)}catch(e){document.getElementById('copyCode').textContent='Select code to copy'}};
-// Design studio
-const canvas=document.getElementById('designCanvas');let selected=null,drag=null,shapeId=0;
-function addShape(type){let el=document.createElement('div');el.className='shape '+(type==='circle'?'circle':type==='text'?'textshape':'');el.dataset.type=type;el.dataset.id=++shapeId;el.style.left=(18+(shapeId*11)%52)+'%';el.style.top=(15+(shapeId*13)%48)+'%';el.style.width=type==='text'?'auto':(type==='star'?'100px':'110px');el.style.height=type==='text'?'auto':(type==='star'?'100px':'85px');el.style.background=type==='text'?'transparent':document.getElementById('shapeColor').value;el.style.color=document.getElementById('shapeColor').value;el.style.fontSize='25px';el.textContent=type==='text'?document.getElementById('shapeText').value:type==='star'?'★':'';canvas.append(el);selectShape(el)}
-function selectShape(el){if(selected)selected.classList.remove('selected');selected=el;if(el){el.classList.add('selected');let size=parseInt(el.style.width)||110;document.getElementById('shapeSize').value=Math.max(35,Math.min(260,size))}}
-document.getElementById('addRect').onclick=()=>addShape('rect');document.getElementById('addCircle').onclick=()=>addShape('circle');document.getElementById('addText').onclick=()=>addShape('text');document.getElementById('addStar').onclick=()=>addShape('star');document.getElementById('bgColor').oninput=e=>canvas.style.background=e.target.value;document.getElementById('shapeSize').oninput=e=>{if(selected){selected.style.width=e.target.value+'px';selected.style.height=selected.dataset.type==='text'?'auto':e.target.value+'px'}};
-document.getElementById('deleteShape').onclick=()=>{if(selected){selected.remove();selected=null}};document.getElementById('clearCanvas').onclick=()=>{canvas.innerHTML='';selected=null};
-canvas.addEventListener('pointerdown',e=>{let el=e.target.closest('.shape');if(!el){selectShape(null);return}selectShape(el);let r=canvas.getBoundingClientRect(),er=el.getBoundingClientRect();drag={el,x:e.clientX,y:e.clientY,left:er.left-r.left,top:er.top-r.top};el.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;let r=canvas.getBoundingClientRect();let x=drag.left+e.clientX-drag.x,y=drag.top+e.clientY-drag.y;drag.el.style.left=Math.max(0,Math.min(100,(x/r.width)*100))+'%';drag.el.style.top=Math.max(0,Math.min(100,(y/r.height)*100))+'%'});
-canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
-document.getElementById('downloadDesign').onclick=()=>{let r=canvas.getBoundingClientRect(),scale=2,c=document.createElement('canvas');c.width=r.width*scale;c.height=r.height*scale;let ctx=c.getContext('2d');ctx.scale(scale,scale);ctx.fillStyle=getComputedStyle(canvas).backgroundColor;ctx.fillRect(0,0,r.width,r.height);canvas.querySelectorAll('.shape').forEach(el=>{let x=parseFloat(el.style.left)/100*r.width,y=parseFloat(el.style.top)/100*r.height,w=el.offsetWidth,h=el.offsetHeight,type=el.dataset.type,color=el.style.backgroundColor;if(type==='circle'){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.fill()}else if(type==='rect'){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}else{ctx.fillStyle=el.style.color;ctx.font='900 '+(parseFloat(el.style.fontSize)||25)+'px system-ui';ctx.fillText(el.textContent,x,y+h*.8)}});let a=document.createElement('a');a.download='codesprout-design.png';a.href=c.toDataURL('image/png');a.click()};
+// Sprout Block Website Builder — executable visual website language
+const sproutProgram=document.getElementById('sproutProgram');
+const sitePreview=document.getElementById('sitePreview');
+let sproutBlocks=[],selectedBlock=-1;
+const sproutDefaults={
+ start:{label:'WHEN WEBSITE OPENS',kind:'start',value:'My Sprout Website'},
+ background:{label:'SET PAGE BACKGROUND',kind:'background',value:'#fff4e8'},
+ heading:{label:'ADD HEADING',kind:'heading',value:'Welcome to my website'},
+ text:{label:'ADD TEXT',kind:'text',value:'I made this website with Sprout blocks!'},
+ button:{label:'ADD BUTTON',kind:'button',value:'Explore more'},
+ image:{label:'ADD IMAGE',kind:'image',value:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80'},
+ section:{label:'ADD SECTION',kind:'section',value:'A section made with Sprout'},
+ font:{label:'SET FONT STYLE',kind:'font',value:'Arial'},
+ footer:{label:'ADD FOOTER',kind:'footer',value:'Made with Sprout'}
+};
+function addSproutBlock(type){
+ const d=sproutDefaults[type];if(!d)return;
+ if(type==='start'&&sproutBlocks.some(b=>b.kind==='start')){selectedBlock=sproutBlocks.findIndex(b=>b.kind==='start');renderSproutProgram();return}
+ sproutBlocks.push({...d,id:Date.now()+Math.random()});selectedBlock=sproutBlocks.length-1;renderSproutProgram();
+}
+function renderSproutProgram(){
+ sproutProgram.innerHTML='';
+ document.getElementById('blockCount').textContent=sproutBlocks.length+' BLOCKS';
+ if(!sproutBlocks.length){sproutProgram.innerHTML='<div class="program-empty">Your program is empty.<br>Start with WHEN WEBSITE OPENS, then add content blocks.</div>';document.getElementById('blockSettings').innerHTML='';return}
+ sproutBlocks.forEach((b,i)=>{
+  const row=document.createElement('div');row.className='program-row';row.style.outline=i===selectedBlock?'2px solid #ff9a3c':'none';
+  const label=document.createElement('span');label.textContent=(i+1)+'. '+b.label+'  ·  '+b.value;
+  const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{selectedBlock=i;renderSproutProgram()};
+  const up=document.createElement('button');up.textContent='↑';up.disabled=i===0;up.onclick=()=>{[sproutBlocks[i-1],sproutBlocks[i]]=[sproutBlocks[i],sproutBlocks[i-1]];selectedBlock=i-1;renderSproutProgram()};
+  const down=document.createElement('button');down.textContent='↓';down.disabled=i===sproutBlocks.length-1;down.onclick=()=>{[sproutBlocks[i+1],sproutBlocks[i]]=[sproutBlocks[i],sproutBlocks[i+1]];selectedBlock=i+1;renderSproutProgram()};
+  const del=document.createElement('button');del.textContent='×';del.onclick=()=>{sproutBlocks.splice(i,1);selectedBlock=Math.min(selectedBlock,sproutBlocks.length-1);renderSproutProgram()};
+  row.append(label,edit,up,down,del);row.onclick=e=>{if(e.target.tagName!=='BUTTON'){selectedBlock=i;renderSproutProgram()}};sproutProgram.append(row);
+ });
+ renderBlockSettings();
+}
+function renderBlockSettings(){
+ const host=document.getElementById('blockSettings'),b=sproutBlocks[selectedBlock];host.innerHTML='';
+ if(!b)return;
+ const title=document.createElement('div');title.className='builder-name';title.textContent='EDIT SELECTED BLOCK';host.append(title);
+ let field;
+ if(b.kind==='background'){field=document.createElement('input');field.type='color';field.value=b.value}
+ else if(b.kind==='font'){field=document.createElement('select');['Arial','Google Sans','Georgia','Trebuchet MS','Courier New'].forEach(v=>{let o=document.createElement('option');o.value=v;o.textContent=v;field.append(o)});field.value=b.value}
+ else {field=document.createElement('textarea');field.rows=b.kind==='text'?3:2;field.value=b.value;field.placeholder='Type your content here';}
+ field.style.cssText='width:100%;border:1px solid #5a493d;border-radius:8px;padding:9px;background:#292421;color:#fff;font:12px inherit';
+ field.oninput=()=>{b.value=field.value;renderSproutProgram();};host.append(field);
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildSproutHTML(){
+ let bg='#fff4e8',font='Arial',body='',started=false;
+ sproutBlocks.forEach(b=>{
+  const v=escapeHTML(b.value);
+  if(b.kind==='start'){started=true;body+='<nav class="site-nav"><span>'+v+'</span><span>Home　 About　 Contact</span></nav>'}
+  if(b.kind==='background')bg=b.value;
+  if(b.kind==='font')font=b.value;
+  if(b.kind==='heading')body+='<section class="site-hero"><h1>'+v+'</h1></section>';
+  if(b.kind==='text')body+='<section class="site-section"><p>'+v+'</p></section>';
+  if(b.kind==='button')body+='<section class="site-section" style="text-align:center"><button class="site-button">'+v+'</button></section>';
+  if(b.kind==='image')body+='<section class="site-section"><img class="site-image" src="'+escapeHTML(b.value)+'" alt="Website image"></section>';
+  if(b.kind==='section')body+='<section class="site-section" style="background:#f1f3f5"><h2>'+v+'</h2></section>';
+  if(b.kind==='footer')body+='<footer class="site-footer">'+v+'</footer>';
+ });
+ if(!started)body='<nav class="site-nav"><span>My Sprout Website</span><span>Home　 About</span></nav>'+body;
+ if(!body)body='<div style="padding:30px;text-align:center;color:#777">Add some blocks to build your page.</div>';
+ return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Sprout Website</title><style>*{box-sizing:border-box}body{margin:0;background:'+bg+';font-family:'+font+',sans-serif;color:#242424}.site-nav{padding:16px 22px;display:flex;justify-content:space-between;gap:10px;background:#fff;border-bottom:1px solid #eee;font-weight:bold}.site-hero{padding:55px 20px;text-align:center;background:#fff0df}.site-hero h1{font-size:clamp(26px,5vw,48px);margin:0}.site-section{padding:25px;max-width:1000px;margin:auto}.site-section p{line-height:1.7}.site-button{padding:12px 20px;background:#ff8a24;color:#241508;border:0;border-radius:9px;font-weight:bold}.site-image{display:block;max-width:100%;width:100%;max-height:300px;object-fit:cover;border-radius:12px}.site-footer{padding:20px;background:#25211f;color:white;text-align:center}</style></head><body>'+body+'</body></html>';
+}
+function runSprout(){
+ const html=buildSproutHTML();const doc=new DOMParser().parseFromString(html,'text/html');
+ sitePreview.innerHTML=doc.body.innerHTML;sitePreview.style.background=doc.body.style.background||'#fff';
+ const bg=sproutBlocks.find(b=>b.kind==='background');if(bg)sitePreview.style.background=bg.value;
+ const font=sproutBlocks.find(b=>b.kind==='font');if(font)sitePreview.style.fontFamily=font.value;
+ sitePreview.querySelectorAll('img').forEach(img=>{img.onerror=()=>{img.style.display='none'}});
+}
+document.querySelectorAll('[data-block]').forEach(btn=>btn.onclick=()=>addSproutBlock(btn.dataset.block));
+document.getElementById('clearProgram').onclick=()=>{sproutBlocks=[];selectedBlock=-1;renderSproutProgram();sitePreview.innerHTML='<div style="padding:45px 15px;text-align:center;color:#777;font-size:13px">Your website will appear here.</div>'};
+document.getElementById('runSprout').onclick=runSprout;
+document.getElementById('exportSproutHtml').onclick=()=>{const blob=new Blob([buildSproutHTML()],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-sprout-website.html';a.click();URL.revokeObjectURL(url)};
+document.getElementById('openPreview').onclick=()=>{const blob=new Blob([buildSproutHTML()],{type:'text/html'});const url=URL.createObjectURL(blob);window.open(url,'_blank','noopener')};
+renderSproutProgram();
 </script></body></html>
