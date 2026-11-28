@@ -171,6 +171,24 @@ body:not(.mode-active) .content{padding:0;overflow:hidden}
 .sprout-drag-ghost .material-symbols-rounded{font-size:21px}
 #design .program-empty{border:0;border-radius:9px;background:#24201e;padding:26px 12px}
 @media(max-width:900px){#design .sprout-block{min-height:44px;font-size:10px;padding:8px}#design .program-row{gap:4px;padding:7px 5px}#design .program-row button{padding:4px 5px}}
+
+/* Critical visibility fix: the home page must not cover selected modes. */
+#home{display:none}
+#home.active{display:flex}
+.page:not(.active){display:none!important}
+.page.active{display:block}
+#home.active{display:flex}
+.content{overflow:auto;min-height:0}
+body:not(.mode-active) .content{overflow:hidden}
+body.mode-active .content{overflow:auto}
+#game,#learn,#design{width:100%;max-width:1500px;margin:0 auto}
+#game .game-layout{min-height:0}
+#game .board{min-height:220px}
+#game .blocks-panel,#game .board-panel{min-width:0}
+#game .board-foot{min-height:22px}
+#learn .lesson-layout{min-height:0}
+#design .design-layout{min-height:0}
+#home.active{width:100%}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet"></head>
 <body>
 <div class="top"><div class="brand"><span class="logo"></span> CodeSprout</div><div>PLAY · LEARN · CREATE</div></div>
@@ -245,7 +263,15 @@ body:not(.mode-active) .content{padding:0;overflow:hidden}
 </div></main></div>
 <script>
 const titles={home:['CodeSprout','Play · Learn · Create'],game:['Try the Games','Program your explorer with simple instructions.'],learn:['Learn the Sprout Block Language','Discover coding one block at a time.'],design:['Block Design Studio','Build a real webpage using Sprout blocks.']};
-function openPage(name){document.body.classList.toggle('mode-active',name!=='home');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.rail [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('pageTitle').textContent=titles[name][0];document.getElementById('pageSubtitle').textContent=titles[name][1]}
+function openPage(name){
+ if(!titles[name]||!document.getElementById(name))name='home';
+ document.body.classList.toggle('mode-active',name!=='home');
+ document.querySelectorAll('.page').forEach(p=>{const active=p.id===name;p.classList.toggle('active',active);p.setAttribute('aria-hidden',String(!active))});
+ document.querySelectorAll('.rail [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ document.getElementById('pageTitle').textContent=titles[name][0];
+ document.getElementById('pageSubtitle').textContent=titles[name][1];
+ const content=document.querySelector('.content');if(content)content.scrollTop=0;
+}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPage(b.dataset.open));document.getElementById('helpBtn').onclick=()=>alert('Choose a mode from the sidebar. In Block Design Studio, add Sprout blocks, edit their values and press Run program to build your website.');
 // Direction game
 const W=9,H=7,start={x:1,y:5},goal={x:7,y:1};const walls=[[3,0],[6,0],[2,1],[4,1],[6,2],[1,3],[5,3],[7,4],[2,5],[4,5],[6,6],[7,6]];
