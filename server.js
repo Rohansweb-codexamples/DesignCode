@@ -31,7 +31,7 @@ function rateLimit(req, res, next) {
 }
 
 app.get("/health", (req, res) => {
-  res.json({ ok: true, service: "Sprout Publisher", configured: Boolean(API_KEY && GITHUB_TOKEN) });
+  res.json({ ok: true, service: "Sprout Publisher", configured: Boolean(API_KEY && GITHUB_TOKEN), publishKeyConfigured: Boolean(API_KEY), githubTokenConfigured: Boolean(GITHUB_TOKEN), target: OWNER + "/" + REPO, branch: BRANCH });
 });
 
 app.post("/publish", rateLimit, async (req, res) => {
@@ -82,7 +82,9 @@ app.post("/publish", rateLimit, async (req, res) => {
     } else if (existingResponse.status !== 404) {
       const detail = await existingResponse.text();
       console.error("GitHub lookup failed:", existingResponse.status, detail);
-      return res.status(502).json({ error: "GitHub could not check the existing project. Check the server's GitHub permissions." });
+      let reason = "GitHub could not check the destination repository.";
+      try { const parsed = JSON.parse(detail); if (parsed.message) reason += " GitHub says: " + parsed.message; if (Array.isArray(parsed.errors)) reason += " " + parsed.errors.map(item => item.message || item.code || "").filter(Boolean).join("; "); } catch {}
+      return res.status(502).json({ error: "GitHub error (" + existingResponse.status + "): " + reason, githubStatus: existingResponse.status });
     }
 
     const commitResponse = await fetch(apiUrl, {
@@ -99,7 +101,9 @@ app.post("/publish", rateLimit, async (req, res) => {
     const result = await commitResponse.json();
     if (!commitResponse.ok) {
       console.error("GitHub publish failed:", commitResponse.status, result);
-      return res.status(502).json({ error: "GitHub rejected the publish. Check the repository name, branch and token permissions." });
+      let reason = result?.message || "GitHub rejected the publish.";
+      if (Array.isArray(result?.errors)) reason += " " + result.errors.map(item => item.message || item.code || "").filter(Boolean).join("; ");
+      return res.status(502).json({ error: "GitHub error (" + commitResponse.status + "): " + reason, githubStatus: commitResponse.status, destination: OWNER + "/" + REPO + "/" + path });
     }
 
     const siteUrl = process.env.PUBLISHED_BASE_URL || "https://home.rohansweb.co.uk";
