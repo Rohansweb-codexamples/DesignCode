@@ -16,7 +16,7 @@ services:
       - key: GITHUB_BRANCH
         value: main
       - key: PUBLISHED_BASE_URL
-        value: https://home.rohansweb.co.uk
+        value: https://home.rohansweb.co.uk/Main
       - key: GITHUB_TOKEN
         sync: false
       - key: PUBLISH_API_KEY
