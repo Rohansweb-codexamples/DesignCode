@@ -50,14 +50,14 @@ app.post("/publish", rateLimit, async (req, res) => {
   if (!pages.length || pages.length > 40 || pages.some(p => !p || typeof p.html !== "string" || !p.html.trim() || p.html.length > 1_500_000 || !/^[a-z0-9-]+\.html$/i.test(p.filename || ""))) return res.status(400).json({ error: "Add valid pages (up to 40). Each page needs a safe .html filename and HTML content under 1.5 MB." });
   if (pages.reduce((sum,p)=>sum+p.html.length,0)>5_000_000) return res.status(400).json({ error: "The combined website is larger than the 5 MB publishing limit." });
 
-  const slug = projectName
+  const baseSlug = (typeof req.body?.slug === "string" ? req.body.slug : projectName)
     .normalize("NFKD")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
 
-  if (!slug) return res.status(400).json({ error: "That project name cannot be used as a web address. Try another name." });
+  if (!baseSlug) return res.status(400).json({ error: "That project name cannot be used as a web address. Try another name." });
 
   const headers = {
     "Accept": "application/vnd.github+json",
@@ -68,6 +68,26 @@ app.post("/publish", rateLimit, async (req, res) => {
   };
 
   try {
+    let slug = baseSlug;
+    // A previously published project sends its saved slug so republishing updates that site.
+    // A new project gets a free slug instead of overwriting somebody else's website.
+    if (!req.body?.slug) {
+      const rootUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/sprout/${slug}?ref=${encodeURIComponent(BRANCH)}`;
+      const rootCheck = await fetch(rootUrl, { headers });
+      if (rootCheck.ok) {
+        let suffix = 1;
+        while (suffix < 10000) {
+          const candidate = `${baseSlug}${suffix}`;
+          const check = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/sprout/${candidate}?ref=${encodeURIComponent(BRANCH)}`, { headers });
+          if (check.status === 404) { slug = candidate; break; }
+          if (!check.ok) throw new Error("GitHub could not check whether the website name is already taken.");
+          suffix++;
+        }
+        if (suffix >= 10000) throw new Error("Could not find an available website address. Try a different name.");
+      } else if (rootCheck.status !== 404) {
+        throw new Error("GitHub could not check whether the website name is already taken.");
+      }
+    }
     const published = [];
     for (const page of pages) {
       const path = `sprout/${slug}/${page.filename}`;
