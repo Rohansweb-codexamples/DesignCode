@@ -106,7 +106,7 @@ app.post("/publish", rateLimit, async (req, res) => {
       return res.status(502).json({ error: "GitHub error (" + commitResponse.status + "): " + reason, githubStatus: commitResponse.status, destination: OWNER + "/" + REPO + "/" + path });
     }
 
-    const siteUrl = process.env.PUBLISHED_BASE_URL || "https://home.rohansweb.co.uk";
+    const siteUrl = process.env.PUBLISHED_BASE_URL || "https://home.rohansweb.co.uk/Main";
     res.json({
       ok: true,
       name: projectName,
