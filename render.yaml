@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: sprout-publisher
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: GITHUB_OWNER
+        value: Rohansweb-codexamples
+      - key: GITHUB_REPO
+        value: Main
+      - key: GITHUB_BRANCH
+        value: main
+      - key: PUBLISHED_BASE_URL
+        value: https://home.rohansweb.co.uk
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: PUBLISH_API_KEY
+        sync: false
