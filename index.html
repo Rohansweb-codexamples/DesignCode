@@ -120,7 +120,7 @@ function buildHTML(){let body=blocks.map(b=>renderBlock({...b,id:'export'}).repl
 $('exportBtn')?.addEventListener('click',exportProject);
 $('exportTop').onclick=exportProject;$('publishTop').onclick=publishProject;
 function siteSlug(name){return String(name||'website').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'website'}
-function updatePublishAddress(){$('publishAddress').textContent='home.rohansweb.co.uk/sprout/'+siteSlug($('publishSiteName').value)+'/';}
+function updatePublishAddress(){$('publishAddress').textContent='home.rohansweb.co.uk/Main/sprout/'+siteSlug($('publishSiteName').value)+'/';}
 function publishProject(){persistCurrent(true);$('publishSiteName').value=$('projectName').value||'My website';$('publishError').classList.add('hidden');updatePublishAddress();$('publishModal').classList.remove('hidden');}
 $('publishSiteName').addEventListener('input',updatePublishAddress);
 $('cancelPublish').onclick=()=> $('publishModal').classList.add('hidden');
